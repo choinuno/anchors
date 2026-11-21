@@ -1,0 +1,2813 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
+<title>Anchors</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231a1a1a'/%3E%3Cg fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='9' r='2.6'/%3E%3Cpath d='M16 11.6V25M9 17H7.5a8.5 8.5 0 0017 0H23M12.5 15h7'/%3E%3C/g%3E%3C/svg%3E">
+<!-- 홈 화면에 추가하면 앱처럼 (주소창 없이) -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anchors">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<script>
+// 본문 글꼴 (메뉴 → 글꼴, 기기마다 기억: lb-font). 고른 글꼴의 CSS만 그때 불러온다.
+// 화면을 그리기 전에 적용해 글꼴이 바뀌며 깜빡이지 않게 head 안에서 실행한다.
+var FONTS = {
+  pretendard: { name: 'Pretendard', family: '"Pretendard Variable", Pretendard' },
+  pretendardGov: { name: 'Pretendard GOV', family: '"Pretendard GOV Variable", "Pretendard GOV"', css: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css' },
+  suit: { name: 'SUIT', family: '"SUIT Variable", SUIT', css: 'https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css' },
+  wanted: { name: '원티드 산스', family: '"Wanted Sans Variable", "Wanted Sans"', css: 'https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css' },
+  plex: { name: 'IBM Plex Sans KR', family: '"IBM Plex Sans KR"', css: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap' },
+  noto: { name: 'Noto Sans KR', family: '"Noto Sans KR"', css: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap' },
+  gothicA1: { name: 'Gothic A1', family: '"Gothic A1"', css: 'https://fonts.googleapis.com/css2?family=Gothic+A1:wght@300;400;500;600;700&display=swap' },
+  // 네이버 한글 글꼴(무료): 배포 CSS는 굵기마다 이름이 따로라 굵기 설정이 안 먹음 → 한 이름 아래 굵기를 직접 묶음(나눔스퀘어 네오 가변 글꼴 파일은 크롬이 못 읽어 고정 굵기 파일)
+  nanumSquareNeo: { name: '나눔스퀘어 네오', family: '"Shelf NanumSquareNeo"', face: ['bRg 300 500', 'cBd 600 700', 'dEb 800 900'].map(function (s) { var a = s.split(' '); return '@font-face{font-family:"Shelf NanumSquareNeo";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-' + a[0] + '.woff") format("woff");font-weight:' + a.slice(1).join(' ') + ';font-display:swap}'; }).join('') },
+  maruBuri: { name: '마루 부리', family: '"Shelf MaruBuri"', face: ['Regular 400', 'SemiBold 500 600', 'Bold 700 900'].map(function (s) { var a = s.split(' '); return '@font-face{font-family:"Shelf MaruBuri";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-' + a[0] + '.woff2") format("woff2");font-weight:' + a.slice(1).join(' ') + ';font-display:swap}'; }).join('') },
+  gowunBatang: { name: '고운바탕', family: '"Gowun Batang"', css: 'https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap' },
+  // 종이책 본문 글꼴(무료로 웹에 쓸 수 있는 것). 출판사 EPUB에 가장 많던 KoPub World(한국출판인회의 배포, 굵기 300·400·700, 한 굵기 약 3MB),
+  // 본명조(Noto Serif KR = Source Han Serif)·나눔명조·함렛은 Google Fonts. 종이책에 많은 SM신신명조·윤명조·산돌명조는 유료라 넣지 못함
+  kopubBatang: { name: 'KoPub 바탕', family: '"KoPubWorld Batang"', css: 'https://cdn.jsdelivr.net/npm/font-kopubworld@1.0.3/css/batang.css' },
+  kopubDotum: { name: 'KoPub 돋움', family: '"KoPubWorld Dotum"', css: 'https://cdn.jsdelivr.net/npm/font-kopubworld@1.0.3/css/dotum.css' },
+  notoSerif: { name: '본명조 (Noto Serif KR)', family: '"Noto Serif KR"', css: 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap' },
+  nanumMyeongjo: { name: '나눔명조', family: '"Nanum Myeongjo"', css: 'https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap' },
+  hahmlet: { name: '함렛', family: '"Hahmlet"', css: 'https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500;600;700&display=swap' },
+  // 기기에 깔린 a시네마M을 먼저 쓰고, 없으면 같은 폴더의 acinema-m.woff2(한글 2,350자·영문·기호, 굵기 하나)
+  cinema: { name: 'A시네마M', family: '"aCinemaM"', face: '@font-face{font-family:"aCinemaM";src:local("a시네마M"),local("KoreanCNM-M"),url("acinema-m.woff2") format("woff2");font-display:swap}' },
+  // a시네마L도 같은 방식(acinema-l.woff2, 한글 2,350자·영문·기호), 리디바탕은 ridibatang.woff2(원본 전체 444KB) — 원본 NAS data/06 프로그램/폰트
+  cinemaL: { name: 'A시네마L', family: '"aCinemaL"', face: '@font-face{font-family:"aCinemaL";src:local("a시네마L"),local("KoreanCNM-L"),url("acinema-l.woff2") format("woff2");font-display:swap}' },
+  ridi: { name: '리디바탕', family: '"RIDIBatang"', face: '@font-face{font-family:"RIDIBatang";src:local("RIDIBatang"),url("ridibatang.woff2") format("woff2");font-display:swap}' },
+  system: { name: '시스템 기본 (맑은 고딕)', family: 'system-ui, "Malgun Gothic", "Apple SD Gothic Neo"' },
+};
+function applyFont(key) {
+  var f = FONTS[key] || FONTS.pretendard;
+  document.documentElement.style.setProperty('--font', f.family + ', -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif');
+  if (f.face && !document.querySelector('style[data-font="' + key + '"]')) {
+    var s = document.createElement('style');
+    s.textContent = f.face;
+    s.setAttribute('data-font', key);
+    document.head.appendChild(s);
+  }
+  if (f.css && !document.querySelector('link[data-font="' + key + '"]')) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = f.css;
+    l.setAttribute('data-font', key);
+    document.head.appendChild(l);
+  }
+}
+try { applyFont(localStorage.getItem('lb-font')); } catch (e) { applyFont(''); }
+// 본문 글자 굵기 (메뉴 → 글자 굵기, 기기마다 기억: lb-weight). 가변 글꼴이라 400·500·700 모두 진짜 굵기
+function applyWeight(w) { document.documentElement.style.setProperty('--weight', w === '500' || w === '700' ? w : '400'); }
+try { applyWeight(localStorage.getItem('lb-weight')); } catch (e) { applyWeight(''); }
+</script>
+<style>
+/* ================= Anchors — 미니멀 에디토리얼 =================
+   무채색 + 포인트 색 하나(--accent, 메뉴에서 바꿈). 카드 테두리 없이 여백·글자로 구분.
+   주요 버튼은 잉크색(--ink). */
+:root {
+  --bg: #fafaf9; --card: #ffffff; --surface: #f3f3f1; --line: #e8e7e4; --line-strong: #d6d5d0;
+  --text: #1a1a1a; --muted: #6b6b70; --faint: #a3a3a8; --hover: #efefec;
+  --ink: #1a1a1a; --on-ink: #ffffff;
+  --accent: #3355d1; --accent-soft: rgba(51,85,209,.10); --danger: #d14343;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -8px rgba(0,0,0,.12);
+  --radius: 12px;
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1012; --card: #17181b; --surface: #18191c; --line: #232428; --line-strong: #34363b;
+    --text: #ececed; --muted: #94959b; --faint: #5f6066; --hover: #1d1e22;
+    --ink: #ececed; --on-ink: #111214;
+    --accent: #8aa0ff; --accent-soft: rgba(138,160,255,.14); --danger: #ff7070;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -8px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1012; --card: #17181b; --surface: #18191c; --line: #232428; --line-strong: #34363b;
+  --text: #ececed; --muted: #94959b; --faint: #5f6066; --hover: #1d1e22;
+  --ink: #ececed; --on-ink: #111214;
+  --accent: #8aa0ff; --accent-soft: rgba(138,160,255,.14); --danger: #ff7070;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -8px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 14px/1.5 var(--font, "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif);
+  font-weight: var(--weight, 400);
+  -webkit-font-smoothing: antialiased; letter-spacing: -.005em;
+}
+::selection { background: var(--accent-soft); }
+button { font: inherit; color: inherit; }
+input, select { font: inherit; color: var(--text); }
+[hidden] { display: none !important; }
+svg.i { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.anchor-mark { color: var(--accent); }
+
+/* ---------- 상단 ---------- */
+header {
+  position: sticky; top: 0; z-index: 20;
+  /* 양옆은 글자 폭(로고·날짜·마지막 변경)만큼은 지키고, 모자라면 검색칸이 줄어든다 (2.13.1: 좁은 창에서 글자가 검색칸 밑으로 겹쳤음) */
+  display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 520px) minmax(max-content, 1fr); align-items: center; gap: 24px;
+  padding: 18px 40px 14px; padding-top: max(18px, env(safe-area-inset-top));
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.3) blur(14px); -webkit-backdrop-filter: saturate(1.3) blur(14px);
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+header.scrolled { border-bottom-color: var(--line); }
+.brand { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.brand .logo { align-self: center; color: var(--accent); display: grid; place-items: center; }
+.brand .logo svg { width: 22px; height: 22px; stroke-width: 1.8; }
+.brand-text { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.brand-name { font-family: var(--serif); font-size: 30px; line-height: 1; letter-spacing: -.01em; font-weight: 400; }
+.brand-sub { display: flex; gap: 6px; font-size: 12px; color: var(--faint); white-space: nowrap; }
+.status:not(:empty)::before { content: '·'; margin-right: 6px; }
+.status.err { color: var(--danger); }
+/* 중간 폭 창: 날짜를 빼서 검색칸 자리를 넓힌다 (마지막 변경 시각은 남긴다) */
+@media (max-width: 1100px) {
+  .brand-sub #today { display: none; }
+  .brand-sub .status:not(:empty)::before { display: none; }
+}
+
+.search { position: relative; }
+.search input {
+  width: 100%; height: 40px; padding: 0 40px 0 38px;
+  border: 1px solid transparent; border-radius: 10px; background: var(--surface);
+  outline: none; transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.search input::placeholder { color: var(--faint); }
+.search input:hover { border-color: var(--line); }
+.search input:focus { background: var(--card); border-color: var(--line-strong); box-shadow: var(--shadow); }
+.search input::-webkit-search-cancel-button { display: none; }
+.search > svg { position: absolute; left: 12px; top: 11px; color: var(--faint); width: 18px; height: 18px; }
+.search kbd {
+  position: absolute; right: 9px; top: 9px; height: 22px; min-width: 22px; padding: 0 6px;
+  display: grid; place-items: center; border: 1px solid var(--line); border-radius: 6px;
+  font: 11.5px/1 inherit; color: var(--faint); background: var(--card);
+}
+.search input:focus ~ kbd { display: none; }
+.results {
+  position: absolute; left: 0; right: 0; top: 48px; max-height: min(70vh, 520px); overflow: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px;
+}
+.result { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; text-decoration: none; color: inherit; }
+.result.sel { background: var(--hover); }
+/* 검색 결과: 1줄 제목(길면 2줄까지), 2줄 주소 · 카테고리 */
+.result { align-items: flex-start; }
+.result .fav { margin-top: 2px; }
+.result .t { flex: 1; min-width: 0; }
+.result .tt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; word-break: break-all; }
+.result .meta { display: block; margin-top: 2px; font-size: 12px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.result .meta b { font-weight: 600; color: var(--muted); }
+.result mark { background: none; color: var(--accent); font-weight: 650; }
+.results .empty { display: block; padding: 10px; color: var(--muted); text-decoration: none; border-radius: 8px; }
+.results .empty:hover { color: var(--text); background: var(--hover); }
+
+.tools { display: flex; justify-content: flex-end; gap: 2px; }
+.btn-icon {
+  position: relative; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px;
+  border: 0; background: transparent; color: var(--muted); cursor: pointer; transition: background .12s, color .12s;
+}
+.btn-icon:hover { background: var(--hover); color: var(--text); }
+.btn-icon.on { color: var(--accent); }
+.btn-icon:focus { outline: none; }
+.btn-icon:focus-visible { box-shadow: 0 0 0 2px var(--accent-soft); }
+.btn-icon.sm { width: 28px; height: 28px; }
+.btn-icon.sm svg { width: 16px; height: 16px; }
+.badge {
+  position: absolute; top: 4px; right: 3px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px;
+  background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; line-height: 15px; text-align: center;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.menu {
+  position: fixed; right: 40px; top: 64px; min-width: 240px; z-index: 30; max-height: calc(100vh - 76px); overflow: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px;
+}
+.menu button, .menu label {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 7px;
+  background: none; text-align: left; cursor: pointer; font-size: 13.5px;
+}
+.menu button svg, .menu label svg { color: var(--muted); width: 16px; height: 16px; }
+.menu button:hover, .menu label:hover { background: var(--hover); }
+.menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 4px; }
+.menu .row { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; font-size: 13.5px; }
+.menu .row .stepper { display: flex; align-items: center; gap: 2px; }
+.menu .row .stepper button { width: 26px; height: 26px; padding: 0; justify-content: center; }
+.menu .row .stepper span { width: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+.menu .who { padding: 8px 10px 6px; font-size: 12px; color: var(--faint); }
+.menu .who b { color: var(--text); font-weight: 600; }
+.menu .ver { padding: 8px 10px 4px; border-top: 1px solid var(--line); margin-top: 6px; font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.menu .ver.warn { color: var(--danger); }
+.font-sel { height: 28px; max-width: 150px; padding: 0 6px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); font-size: 12.5px; cursor: pointer; }
+.seg { display: flex; padding: 2px; border-radius: 8px; background: var(--surface); }
+.menu .seg button { width: auto; padding: 4px 10px; border-radius: 6px; font-size: 12.5px; color: var(--muted); }
+.menu .seg button.on { background: var(--card); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.swatches { display: flex; gap: 7px; }
+.swatches button { width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 0; background: var(--sw); cursor: pointer; }
+.swatches button.on { box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px var(--sw); }
+
+/* ---------- 보드 ---------- */
+main { padding: 18px 40px 80px; }
+.board { display: flex; gap: clamp(14px, 2.4vw, 40px); align-items: flex-start; } /* 창이 좁아지면 간격도 같이 줄어 열 폭을 남긴다 */
+.col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 34px; min-height: 40px; }
+
+.card { position: relative; }
+.card-head {
+  display: flex; align-items: center; gap: 8px; padding: 0 0 9px; margin-bottom: 6px;
+  border-bottom: 1px solid var(--line); cursor: pointer; user-select: none;
+}
+.card-head h2 {
+  margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 11.5px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--muted);
+}
+.card-head:hover h2 { color: var(--text); }
+.card-head .n { font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.card-head .chev { width: 14px; height: 14px; color: var(--faint); transition: transform .15s, opacity .15s; opacity: 0; order: 3; }
+.card-head:hover .chev, .card.collapsed .chev { opacity: 1; }
+.card.collapsed .chev { transform: rotate(-90deg); }
+.card.collapsed ul { display: none; }
+.card ul { list-style: none; margin: 0; padding: 0; }
+
+.link {
+  display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 8px; margin: 0 -8px; border-radius: 7px;
+  color: var(--text); text-decoration: none; font-size: 14px; position: relative; transition: background .1s;
+}
+.link:hover, .link:focus-visible { background: var(--hover); outline: none; }
+.link .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fav { width: 16px; height: 16px; border-radius: 4px; flex: none; object-fit: contain; }
+/* 아이콘이 없는 사이트: 무채색 글자 (색이 많으면 에디토리얼 톤이 깨진다) */
+.fav.letter {
+  display: grid; place-items: center; font-size: 9.5px; font-weight: 700; color: var(--muted);
+  background: var(--hover); box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+/* 편집 모드 */
+.editbar {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 9px 10px 9px 14px;
+  border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 13px;
+}
+.editbar span { flex: 1; }
+.editbar button { border: 0; background: var(--ink); color: var(--on-ink); border-radius: 7px; padding: 6px 14px; cursor: pointer; font-weight: 600; font-size: 13px; }
+body.editing .link { cursor: grab; }
+.link .ed { display: none; color: var(--faint); }
+body.editing .link:hover .ed { display: block; }
+body.editing .card-head { cursor: grab; }
+body.editing .card-head:hover h2 { color: var(--accent); }
+.add-link {
+  display: none; width: calc(100% + 16px); height: 30px; padding: 0 8px; margin: 2px -8px 0; gap: 10px; align-items: center;
+  border: 0; border-radius: 7px; background: none; color: var(--faint); cursor: pointer; font-size: 13px;
+}
+.add-link:hover { background: var(--hover); color: var(--text); }
+body.editing .add-link { display: flex; }
+.add-cat {
+  display: none; height: 44px; border: 1px dashed var(--line-strong); border-radius: 10px;
+  background: none; color: var(--muted); cursor: pointer; align-items: center; justify-content: center; gap: 6px; font-size: 13px;
+}
+.add-cat:hover { color: var(--text); border-color: var(--muted); }
+body.editing .add-cat { display: flex; }
+/* 편집 모드: 열이 화면 아래까지 늘어나 어디에 놓아도 되게, 빈 열은 점선 자리 */
+body.editing .board { align-items: stretch; min-height: calc(100vh - 220px); }
+body.editing .col { min-height: 120px; }
+.col-empty {
+  display: none; align-items: center; justify-content: center; min-height: 120px; padding: 12px;
+  border: 1px dashed var(--line-strong); border-radius: 10px; color: var(--faint); font-size: 12.5px; text-align: center;
+}
+body.editing .col-empty { display: flex; }
+.editbar .narrow { display: block; margin-top: 2px; color: var(--faint); font-size: 12px; }
+.dragging { opacity: .3; }
+.drop-before { box-shadow: inset 0 2px 0 var(--accent); }
+.drop-after { box-shadow: inset 0 -2px 0 var(--accent); }
+.card.drop-into { outline: 1.5px dashed var(--accent); outline-offset: 6px; border-radius: 6px; }
+.col.drop-col { outline: 1.5px dashed var(--accent-soft); outline-offset: 8px; border-radius: var(--radius); }
+
+/* ---------- 임시 보관함 ---------- */
+/* 임시 보관함: 카테고리와 같은 톤 — 상자 없이 머리 줄 + 밑줄, 링크는 여러 열로 (2.15.0) */
+.tray { margin-bottom: 34px; }
+.tray-head {
+  display: flex; align-items: center; gap: 8px; padding: 0 0 9px; margin-bottom: 6px;
+  border-bottom: 1px solid var(--line); color: var(--muted); cursor: default;
+}
+.tray-head svg { width: 14px; height: 14px; color: var(--accent); }
+.tray-head #trayClose { margin-left: auto; }
+.tray-head h2 { margin: 0; font-size: 11.5px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.tray-head .n { font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.tray-hint { flex: 1; font-size: 12px; color: var(--faint); margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chips { display: grid; grid-template-columns: repeat(var(--tray-cols, 4), minmax(0, 1fr)); column-gap: clamp(14px, 2.4vw, 40px); }
+.chip { display: flex; align-items: center; min-width: 0; margin: 0 -8px; border-radius: 7px; transition: background .1s; }
+.chip:hover { background: var(--hover); }
+.chip .link { flex: 1; min-width: 0; height: 30px; padding: 0 2px 0 8px; margin: 0; cursor: grab; }
+.chip .link:hover { background: none; }
+.chip .acts { display: flex; padding-right: 3px; opacity: 0; transition: opacity .12s; }
+.chip:hover .acts, .chip:focus-within .acts { opacity: 1; }
+@media (hover: none) { .chip .acts { opacity: .5; } }
+.chip .acts button { width: 22px; height: 22px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+.chip .acts button:hover { background: var(--card); color: var(--text); }
+.chip .acts svg { width: 13px; height: 13px; }
+.chip.fresh { animation: fresh 1.4s ease-out; }
+@keyframes fresh { from { background: var(--accent-soft); } }
+.tray-empty { margin: 4px 0 0; font-size: 13px; color: var(--faint); }
+.tray.drop-into { outline: 1.5px dashed var(--accent); outline-offset: 6px; border-radius: 6px; }
+/* 이미 있는 링크 알림 */
+.dialog .dup-hint { margin: -8px 0 12px; color: var(--accent); font-weight: 600; }
+.link.flash, .chip.flash { animation: flash 1.8s ease-out; }
+@keyframes flash { 0%, 30% { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 2px transparent; } }
+.bm { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 9px; background: var(--ink); color: var(--on-ink); font-weight: 600; text-decoration: none; cursor: grab; }
+
+/* ---------- 대화상자 ---------- */
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgba(10,10,12,.32); backdrop-filter: blur(2px); display: grid; place-items: center; padding: 16px; }
+.dialog {
+  width: min(440px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--shadow); padding: 24px;
+}
+.dialog h3 { margin: 0 0 18px; font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
+.field { display: block; margin-bottom: 14px; }
+.field span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.field input, .field select {
+  width: 100%; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); outline: none;
+}
+.field input:focus, .field select:focus { background: var(--card); border-color: var(--line-strong); box-shadow: 0 0 0 3px var(--accent-soft); }
+.dialog .hint { font-size: 12.5px; color: var(--muted); margin: -4px 0 12px; line-height: 1.6; }
+.dialog kbd { border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; font: 11.5px inherit; background: var(--surface); }
+.actions { display: flex; gap: 8px; margin-top: 20px; }
+.actions .sp { flex: 1; }
+.btn { height: 38px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-weight: 600; font-size: 13.5px; }
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.btn.primary:hover { opacity: .88; background: var(--ink); }
+.btn.danger { color: var(--danger); border-color: transparent; background: none; padding: 0 8px; }
+.btn.danger:hover { background: color-mix(in srgb, var(--danger) 10%, transparent); }
+
+/* ---------- 로그인 ---------- */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login form { width: min(320px, 100%); text-align: center; }
+.login .logo { margin: 0 auto 6px; color: var(--accent); display: grid; place-items: center; }
+.login .logo svg { width: 30px; height: 30px; stroke-width: 1.6; }
+.login h1 { font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1.1; margin: 0 0 4px; letter-spacing: -.01em; }
+.login p { color: var(--muted); margin: 0 0 28px; font-size: 13.5px; }
+.login input {
+  width: 100%; height: 44px; padding: 0 14px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); outline: none; text-align: left;
+}
+.login input:focus { background: var(--card); border-color: var(--line-strong); box-shadow: 0 0 0 3px var(--accent-soft); }
+.login button { width: 100%; height: 44px; margin-top: 4px; border: 0; border-radius: 10px; background: var(--ink); color: var(--on-ink); font-weight: 600; cursor: pointer; }
+.login button:hover { opacity: .88; }
+.login .pk { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.login .pk button { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); }
+.login .pk svg { width: 18px; height: 18px; }
+.login .pk a { display: inline-block; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.login .err { color: var(--danger); font-size: 13px; min-height: 20px; margin-top: 10px; }
+.login .switch { background: none; color: var(--muted); height: auto; margin-top: 2px; font-weight: 500; font-size: 13px; }
+.login .switch:hover { color: var(--text); opacity: 1; }
+
+/* 처음 사용자 안내 */
+.welcome { max-width: 520px; margin: 48px auto; text-align: center; color: var(--muted); }
+.welcome h2 { color: var(--text); font-size: 20px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 8px; }
+.welcome ul { text-align: left; display: inline-block; margin: 16px 0 0; padding-left: 18px; line-height: 2; }
+.welcome kbd { border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font: 12px inherit; background: var(--card); }
+
+/* 관리 */
+.dialog.wide { width: min(560px, 100%); }
+.users { list-style: none; margin: 8px 0 0; padding: 0; max-height: 300px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.users li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--line); font-size: 13.5px; }
+.users li:first-child { border-top: 0; }
+.users .nm { flex: 1; min-width: 0; }
+.users .nm small { color: var(--faint); margin-left: 6px; }
+.users button { height: 30px; padding: 0 10px; font-size: 12.5px; }
+.inline { display: flex; gap: 8px; }
+.inline input { flex: 1; }
+.temp { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: var(--surface); font-size: 13px; }
+.temp code { font-size: 14px; font-weight: 700; user-select: all; }
+
+/* ---------- 통계 ---------- */
+.dialog.stats { width: min(880px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 24px 26px 28px; }
+.stats-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+.stats-head h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.stats-head .since { flex: 1; font-size: 12px; color: var(--faint); }
+.stats-head .btn-icon { align-self: center; }
+
+/* 업데이트 내역 */
+.news-list { max-height: min(64vh, 560px); overflow: auto; margin: 0 -24px; padding: 0 24px; }
+.news-item { padding: 14px 0; border-top: 1px solid var(--line); }
+.news-item:first-child { border-top: 0; padding-top: 2px; }
+.news-head { display: flex; align-items: baseline; gap: 10px; }
+.news-head b { font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.news-head span { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.news-head .now { color: var(--accent); font-weight: 600; }
+.news-item ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.65; }
+.news-fix { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.news-item ul + .news-fix { margin-top: 2px; padding-left: 18px; }
+.dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+.menu .dot { position: static; margin-left: auto; box-shadow: none; }
+.menu .ver { cursor: pointer; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 8px; }
+.tile { border-radius: 12px; padding: 14px 16px; background: var(--surface); }
+.tile .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.tile .v { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.tile .v small { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+.sec { margin-top: 26px; }
+.sec h4 { margin: 0 0 12px; font-size: 11.5px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.sec h4 small { font-weight: 400; color: var(--faint); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+.two { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; }
+.vbars { display: flex; align-items: flex-end; gap: 2px; height: 120px; border-bottom: 1px solid var(--line); }
+.vbars .b { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: default; }
+.vbars .b i { display: block; width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; }
+.vbars .b:hover i { opacity: .75; }
+.vbars .b.zero i { background: var(--line); height: 2px !important; border-radius: 1px; }
+.axis { display: flex; gap: 2px; margin-top: 6px; font-size: 11px; color: var(--faint); }
+.axis span { flex: 1; text-align: center; white-space: nowrap; overflow: visible; }
+.rows { display: flex; flex-direction: column; gap: 1px; }
+.row { display: grid; grid-template-columns: 22px 18px minmax(0, 1fr) minmax(60px, 34%) 56px; align-items: center; gap: 10px; padding: 6px 6px; border-radius: 7px; font-size: 13.5px; }
+.row:hover { background: var(--hover); }
+.row .rk { color: var(--faint); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.row .nm { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .nm small { color: var(--faint); margin-left: 8px; font-size: 12px; }
+.row .bw { display: block; }
+.row .bar { display: block; height: 6px; border-radius: 0 4px 4px 0; background: var(--accent); min-width: 2px; }
+.row .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12.5px; }
+.row.nofav { grid-template-columns: 22px minmax(0, 1fr) minmax(60px, 40%) 64px; }
+.empty-note { color: var(--faint); font-size: 13px; padding: 6px 0; margin: 0; }
+details.unused summary { cursor: pointer; font-size: 11.5px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+details.unused summary small { font-weight: 400; color: var(--faint); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+details.unused ul { columns: 3 200px; margin: 12px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.tip { position: fixed; z-index: 70; pointer-events: none; padding: 6px 9px; border-radius: 7px; background: var(--ink); color: var(--on-ink); font-size: 12px; box-shadow: var(--shadow); white-space: nowrap; }
+
+/* ---------- 주소 복사 (마우스를 올리면 오른쪽 끝) ---------- */
+.link .copy {
+  display: none; flex: none; width: 24px; height: 24px; margin-right: -4px; border-radius: 6px;
+  place-items: center; color: var(--faint); cursor: pointer;
+}
+.link .copy svg { width: 14px; height: 14px; }
+.link .copy:hover { background: var(--card); color: var(--accent); box-shadow: 0 0 0 1px var(--line); }
+.link .copy.done { color: var(--accent); }
+@media (hover: hover) { body:not(.editing) .link:hover .copy { display: grid; } }
+.chip .link .copy { display: none !important; }
+
+/* ---------- 휴대폰: 길게 누르면 링크 메뉴 ---------- */
+.overlay.sheet-ov { place-items: end center; padding: 0; }
+.sheet {
+  width: 100%; max-width: 520px; background: var(--card); border-radius: 18px 18px 0 0;
+  padding: 8px 10px max(12px, env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(0,0,0,.18);
+  animation: sheetUp .18s ease-out;
+}
+@keyframes sheetUp { from { transform: translateY(30px); opacity: .5; } }
+.sheet-head { display: flex; align-items: center; gap: 12px; padding: 12px 10px 14px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.sheet-head .fav { width: 22px; height: 22px; }
+.sheet-t { min-width: 0; }
+.sheet-t b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet-t small { display: block; font-size: 12px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet button { display: flex; align-items: center; gap: 12px; width: 100%; height: 50px; padding: 0 12px; border: 0; border-radius: 10px; background: none; font-size: 15.5px; cursor: pointer; }
+.sheet button svg { color: var(--muted); }
+.sheet button:active, .sheet button:hover { background: var(--hover); }
+.sheet .cancel { justify-content: center; margin-top: 6px; background: var(--surface); font-weight: 600; }
+/* 터치 화면: 휴대폰 기본 길게 누르기 메뉴(미리보기) 대신 위 메뉴 */
+@media (hover: none) { .link { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
+
+/* ---------- 여러 개 선택 (편집 모드) ---------- */
+.sel-box {
+  display: none; width: 16px; height: 16px; flex: none; border-radius: 4px;
+  border: 1.5px solid var(--line-strong); background: var(--card); place-items: center;
+}
+body.editing .link:hover .sel-box, body.has-sel .sel-box { display: grid; }
+body.editing .link:hover .fav, body.has-sel .link .fav { display: none; }
+.link.selected { background: var(--accent-soft); }
+.link.selected .sel-box { background: var(--accent); border-color: var(--accent); }
+.link.selected .sel-box::after { content: ''; width: 8px; height: 4px; margin-top: -2px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.sel-all {
+  display: none; border: 0; background: none; padding: 2px 6px; border-radius: 6px; cursor: pointer;
+  font-size: 11.5px; color: var(--faint); text-transform: none; letter-spacing: 0;
+}
+.sel-all:hover { background: var(--hover); color: var(--accent); }
+body.editing .card-head:hover .sel-all, body.has-sel .sel-all { display: block; }
+.selbar {
+  position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 44;
+  display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 13.5px; max-width: calc(100vw - 32px);
+}
+.selbar b { font-weight: 650; margin-right: 4px; white-space: nowrap; }
+.selbar select { height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); max-width: 170px; cursor: pointer; }
+.selbar .btn { height: 34px; padding: 0 12px; }
+.selbar .btn.del { background: var(--danger); border-color: var(--danger); color: #fff; }
+.selbar .btn.del:hover { opacity: .9; background: var(--danger); }
+
+/* ---------- 끌어서 삭제 ---------- */
+.trash {
+  position: fixed; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 45;
+  display: flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 14px;
+  border: 1.5px dashed color-mix(in srgb, var(--danger) 60%, transparent); background: var(--card); color: var(--danger);
+  box-shadow: var(--shadow); font-size: 13.5px; font-weight: 600; transition: background .12s, color .12s, transform .12s;
+}
+.trash svg { width: 20px; height: 20px; }
+.trash.hot { background: var(--danger); color: #fff; border-style: solid; transform: translateX(-50%) scale(1.06); }
+
+/* ---------- 알림 ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60;
+  display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 16px; border-radius: 12px;
+  background: var(--ink); color: var(--on-ink); box-shadow: var(--shadow); font-size: 13.5px; max-width: calc(100vw - 32px);
+}
+.toast button { border: 0; background: color-mix(in srgb, var(--on-ink) 16%, transparent); color: var(--on-ink); border-radius: 7px; padding: 6px 10px; cursor: pointer; font-weight: 600; }
+
+@media (max-width: 1100px) { header, main { padding-left: 24px; padding-right: 24px; } .menu { right: 24px; } .link { gap: 8px; font-size: 13.5px; } }
+/* ---------- 모바일 ---------- */
+.catnav { display: none; }
+.m-only { display: none !important; }
+@media (max-width: 760px) {
+  /* 상단: 1줄 로고 + 버튼 / 2줄 검색 / 3줄 카테고리 바로가기 */
+  header {
+    grid-template-columns: 1fr auto; grid-template-areas: "brand tools" "search search" "nav nav";
+    padding: 10px 16px 8px; padding-top: max(10px, env(safe-area-inset-top)); gap: 8px 10px;
+  }
+  .brand { grid-area: brand; }
+  .brand .logo svg { width: 19px; height: 19px; }
+  .brand-name { font-size: 25px; }
+  .brand-sub #today { display: none; }
+  .brand-sub .status:not(:empty)::before { display: none; }
+  .search { grid-area: search; }
+  .tools { grid-area: tools; }
+  #statsBtn, #themeBtn, #editBtn { display: none; }
+  .search kbd { display: none; }
+  .search input { height: 42px; }
+  .catnav {
+    grid-area: nav; display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 2px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .catnav::-webkit-scrollbar { display: none; }
+  .catnav button {
+    flex: none; height: 30px; padding: 0 12px; border-radius: 15px; border: 1px solid var(--line);
+    background: var(--card); color: var(--muted); font-size: 12.5px; font-weight: 600; white-space: nowrap;
+  }
+  .catnav button:active { background: var(--hover); }
+  .card, .tray { scroll-margin-top: 160px; }
+
+  /* 메뉴: 아래에서 올라오는 시트 */
+  .menu {
+    position: fixed; left: 0; right: 0; top: auto; bottom: 0; min-width: 0; max-height: 82vh; overflow: auto;
+    border-radius: 18px 18px 0 0; padding: 10px 10px max(14px, env(safe-area-inset-bottom)); z-index: 55;
+    box-shadow: 0 -10px 40px rgba(0,0,0,.18);
+  }
+  .menu button, .menu label { padding: 12px 10px; font-size: 15px; }
+  .m-only { display: flex !important; }
+  .menu .m-row { gap: 6px; padding: 4px 4px 8px; }
+  .menu .m-row button { flex: 1; flex-direction: column; gap: 4px; padding: 10px 4px; border-radius: 10px; background: var(--surface); font-size: 12.5px; justify-content: center; }
+  .menu .m-row button svg { width: 20px; height: 20px; }
+
+  main { padding: 12px 16px 96px; }
+  .link { height: 40px; font-size: 15px; }
+  .col { gap: 26px; }
+  /* 좌우 스크롤 보기(기본): 데스크탑과 같은 열 배치, 보드만 옆으로 민다. 열 단위로 살짝 맞춰 멈춘다 */
+  body.hscroll .board {
+    overflow-x: auto; gap: 16px; margin: 0 -16px; padding: 0 16px 14px;
+    scroll-snap-type: x proximity; scroll-padding-left: 16px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  body.hscroll .col { flex: 0 0 calc((100vw - 48px) / 2); min-width: 0; /* 한 화면에 2열 (좌우 여백 16px×2 + 간격 16px) */ scroll-snap-align: start; }
+  body.hscroll .link { height: 38px; font-size: 14px; }
+  body.hscroll .col-empty { min-height: 80px; }
+  .tray-hint { display: none; }
+  .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .chip .link { height: 38px; }
+  .editbar { flex-wrap: wrap; font-size: 12.5px; }
+  .editbar .narrow { display: none; } /* 휴대폰은 늘 1열이라 안내가 필요 없다 */
+
+  /* 입력창 16px: 아이폰은 이보다 작으면 누를 때 화면을 확대한다 */
+  input, select, .search input, .field input, .field select, .login input { font-size: 16px; }
+  .dialog { padding: 20px; }
+  .dialog.stats { width: 100%; max-height: none; height: 100%; border-radius: 0; padding-top: max(20px, env(safe-area-inset-top)); }
+  .overlay:has(.dialog.stats) { padding: 0; }
+  .tiles { grid-template-columns: repeat(2, 1fr); } .two { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 20px 18px minmax(0, 1fr) 70px 44px; }
+
+  .selbar { left: 12px; right: 12px; transform: none; flex-wrap: wrap; justify-content: center; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .selbar select { flex: 1; max-width: none; }
+  .trash { bottom: max(16px, env(safe-area-inset-bottom)); }
+  .toast { bottom: max(80px, env(safe-area-inset-bottom)); }
+}
+/* 터치 화면(마우스 없음): 편집 모드의 체크박스·전체 선택을 늘 보이게 */
+@media (hover: none) {
+  body.editing .sel-box { display: grid; }
+  body.editing .link .fav { display: none; }
+  body.editing .sel-all { display: block; }
+  .chip .acts { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <form id="loginForm" autocomplete="on">
+    <div class="logo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M5 13H3a9 9 0 0018 0h-2M8.5 11h7"/></svg></div>
+    <h1>Anchors</h1>
+    <p id="loginMsg">자주 가는 곳을 한 곳에 묶어 두세요</p>
+    <input id="uid" type="text" name="username" autocomplete="username" placeholder="아이디" required autocapitalize="off" spellcheck="false">
+    <input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" required>
+    <input id="pw2" type="password" autocomplete="new-password" placeholder="비밀번호 확인 (8자 이상)" hidden>
+    <input id="invite" type="text" autocomplete="off" placeholder="가입 코드" hidden autocapitalize="off" spellcheck="false">
+    <button type="submit" id="loginBtn">로그인</button>
+    <div class="err" id="loginErr"></div>
+    <button type="button" class="switch" id="switchMode">처음이세요? 계정 만들기</button>
+    <div class="pk" id="pkRow" hidden>
+      <button type="button" id="pkBtn"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5 19 4M16 7l2.5 2.5M14 9l1.5 1.5"/></svg>패스키로 로그인</button>
+      <a id="pkMore" href="/auth/">패스키를 못 쓸 때 · 새 기기 등록</a>
+    </div>
+  </form>
+  <script src="/auth/passkey.js" defer></script>
+</div>
+
+<div id="app" hidden>
+  <header id="hdr">
+    <div class="brand">
+      <div class="logo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M5 13H3a9 9 0 0018 0h-2M8.5 11h7"/></svg></div>
+      <div class="brand-text">
+        <div class="brand-name">Anchors</div>
+        <div class="brand-sub"><span id="today"></span><span class="status" id="status"></span></div>
+      </div>
+    </div>
+    <div class="search">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="링크 검색 (초성도 돼요)" autocomplete="off" spellcheck="false" enterkeyhint="go">
+      <kbd>/</kbd>
+      <div class="results" id="results" hidden></div>
+    </div>
+    <div class="tools">
+      <button class="btn-icon" id="addBtn" title="링크 추가 (주소를 붙여넣어도 돼요)"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="btn-icon" id="trayBtn" title="임시 보관함 (T)"><svg class="i" viewBox="0 0 24 24"><path d="M4 13h4l1.5 3h5L16 13h4"/><path d="M5.5 6.5L4 13v5a2 2 0 002 2h12a2 2 0 002-2v-5l-1.5-6.5A2 2 0 0016.6 5H7.4a2 2 0 00-1.9 1.5z"/></svg><span class="badge" id="trayBadge" hidden></span></button>
+      <button class="btn-icon" id="statsBtn" title="통계"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg></button>
+      <button class="btn-icon" id="themeBtn" title="테마 (시스템 · 밝게 · 어둡게)"><svg class="i" viewBox="0 0 24 24" id="themeIcon"></svg></button>
+      <button class="btn-icon" id="editBtn" title="편집 모드 (E)"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 00-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
+      <button class="btn-icon" id="menuBtn" title="메뉴"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span class="dot" id="menuDot" hidden></span></button>
+    </div>
+    <nav class="catnav" id="catnav" aria-label="카테고리 바로가기"></nav>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <div class="who" id="who"></div>
+    <div class="row m-only m-row">
+      <button type="button" id="mEdit"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 00-4-4L4 16v4z"/></svg>편집</button>
+      <button type="button" id="mStats"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>통계</button>
+      <button type="button" id="mTheme"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>테마</button>
+    </div>
+    <div class="row">열 개수
+      <div class="stepper"><button id="colMinus">−</button><span id="colN">6</span><button id="colPlus">+</button></div>
+    </div>
+    <div class="row">강조 색<div class="swatches" id="swatches"></div></div>
+    <div class="row">글꼴
+      <select id="fontSel" class="font-sel"></select>
+    </div>
+    <div class="row m-only">휴대폰 보기
+      <div class="seg" id="mView"><button data-v="scroll">좌우 스크롤</button><button data-v="list">한 줄</button></div>
+    </div>
+    <div class="row">글자 굵기
+      <div class="seg" id="weightSel"><button data-v="400">보통</button><button data-v="500">중간</button><button data-v="700">굵게</button></div>
+    </div>
+    <div class="row">링크 열기
+      <div class="seg" id="openMode"><button data-v="new">새 탭</button><button data-v="same">이 탭</button></div>
+    </div>
+    <button id="expandAll"><svg class="i" viewBox="0 0 24 24"><path d="M7 9l5 5 5-5"/></svg>모든 카테고리 펼치기</button>
+    <button id="bmBtn"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>크롬 확장 · 북마클릿</button>
+    <button id="newsBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.3 5.4L20 9l-4.4 3.8L17 18.5 12 15.6 7 18.5l1.4-5.7L4 9l5.7-.6z"/></svg>업데이트 내역<span class="dot" id="newsDot" hidden></span></button>
+    <hr>
+    <button id="exportHtml"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>크롬 북마크 파일로 내보내기</button>
+    <button id="exportJson"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>백업 받기 (JSON)</button>
+    <label><svg class="i" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>크롬 북마크 파일 가져오기<input type="file" id="importHtml" accept=".html,.htm,text/html" hidden></label>
+    <label><svg class="i" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>백업에서 복원 (JSON)<input type="file" id="importJson" accept=".json,application/json" hidden></label>
+    <hr>
+    <button id="pwBtn"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>비밀번호 바꾸기</button>
+    <button id="adminBtn" hidden><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0112 0M17 11a3 3 0 100-6M21 20a5 5 0 00-4-4.9"/></svg>사용자·가입 코드 관리</button>
+    <button id="logoutBtn" style="margin-bottom:2px"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>로그아웃</button>
+    <div class="ver" id="ver"></div>
+  </div>
+
+  <main>
+    <section class="card tray" id="tray" data-cat="__tray" hidden>
+      <div class="tray-head">
+        <svg class="i" viewBox="0 0 24 24"><path d="M4 13h4l1.5 3h5L16 13h4"/><path d="M5.5 6.5L4 13v5a2 2 0 002 2h12a2 2 0 002-2v-5l-1.5-6.5A2 2 0 0016.6 5H7.4a2 2 0 00-1.9 1.5z"/></svg>
+        <h2>임시 보관함</h2><span class="n" id="trayN"></span>
+        <span class="tray-hint">카테고리로 끌어다 놓으면 분류돼요</span>
+        <button class="btn-icon sm" id="trayClose" title="접기"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="tray-empty" id="trayEmpty">비어 있어요. 화면에서 주소를 붙여넣거나(Ctrl+V) 북마클릿으로 저장하면 여기 모여요.</p>
+    </section>
+    <div class="editbar" id="editbar" hidden>
+      <span>편집 중 — 끌어서 옮기고, 눌러서 고치고, 휴지통으로 끌면 삭제. 아이콘 자리의 체크박스(또는 Ctrl+클릭)로 여러 개를 골라 한꺼번에 지우거나 옮길 수 있어요.<small class="narrow" id="editNarrow" hidden></small></span>
+      <button id="doneBtn">완료</button>
+    </div>
+    <div class="welcome" id="welcome" hidden>
+      <h2>환영해요! 아직 링크가 없어요</h2>
+      이렇게 채울 수 있어요.
+      <ul>
+        <li>오른쪽 위 <b>+</b> 버튼으로 링크 추가</li>
+        <li>사이트 주소를 복사해서 이 화면에서 <kbd>Ctrl</kbd>+<kbd>V</kbd></li>
+        <li><b>⋯ 메뉴 → 크롬 북마크 파일 가져오기</b><br><small>크롬 북마크 관리자(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>) → ⋮ → 북마크 내보내기로 만든 파일</small></li>
+        <li>연필 버튼(편집)으로 카테고리 추가·이름 바꾸기</li>
+      </ul>
+    </div>
+    <div class="board" id="board"></div>
+  </main>
+</div>
+
+<div class="overlay" id="linkDlg" hidden>
+  <form class="dialog" id="linkForm">
+    <h3 id="linkDlgTitle">링크 추가</h3>
+    <label class="field"><span>주소</span><input id="fUrl" type="text" inputmode="url" placeholder="https://" required autocomplete="off" spellcheck="false"></label>
+    <p class="hint dup-hint" id="dupHint" hidden></p>
+    <label class="field"><span>이름</span><input id="fTitle" type="text" placeholder="비워 두면 페이지 제목을 가져와요" autocomplete="off"></label>
+    <label class="field"><span>카테고리</span><select id="fCat"></select></label>
+    <div class="actions">
+      <button type="button" class="btn danger" id="linkDel">삭제</button>
+      <span class="sp"></span>
+      <button type="button" class="btn" data-close>취소</button>
+      <button type="submit" class="btn primary">저장</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="catDlg" hidden>
+  <form class="dialog" id="catForm">
+    <h3 id="catDlgTitle">카테고리</h3>
+    <label class="field"><span>이름</span><input id="fCatName" type="text" required autocomplete="off"></label>
+    <p class="hint" id="catHint"></p>
+    <div class="actions">
+      <button type="button" class="btn danger" id="catDel">삭제</button>
+      <span class="sp"></span>
+      <button type="button" class="btn" data-close>취소</button>
+      <button type="submit" class="btn primary">저장</button>
+    </div>
+  </form>
+</div>
+
+<div id="done" class="login" hidden>
+  <div style="text-align:center">
+    <div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="doneTitle"></h1>
+    <p id="doneMsg"></p>
+  </div>
+</div>
+
+<div class="overlay" id="statsDlg" hidden>
+  <div class="dialog stats">
+    <div class="stats-head">
+      <h3>통계</h3>
+      <span class="since" id="statsSince"></span>
+      <button type="button" class="btn-icon sm" data-close title="닫기"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="statsBody"></div>
+  </div>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<div class="overlay" id="newsDlg" hidden>
+  <div class="dialog">
+    <div class="stats-head">
+      <h3>업데이트 내역</h3>
+      <span class="since"></span>
+      <button type="button" class="btn-icon sm" data-close title="닫기"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="news-list" id="newsList"></div>
+  </div>
+</div>
+
+<div class="overlay" id="bmDlg" hidden>
+  <div class="dialog">
+    <h3>보는 페이지를 바로 보관함에</h3>
+    <div class="sec" style="margin-top:0">
+      <h4>크롬 확장 프로그램</h4>
+      <p class="hint">툴바 버튼이나 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 저장하고, 사이트에서 머문 시간도 통계에 기록해요.</p>
+      <p class="hint"><b>1.</b> 설치 &nbsp;<a class="btn primary" style="display:inline-flex;align-items:center;height:32px;text-decoration:none" href="https://chromewebstore.google.com/detail/limbkfcbhmckoodpidlmaficdjfbnpgl" target="_blank" rel="noopener">크롬 웹 스토어에서 설치</a></p>
+      <p class="hint"><b>2.</b> 아래 <b>발급</b>을 눌러 연결 코드를 받고(한 번만 보여요) &nbsp;<b>3.</b> 설치하면 열리는 확장 설정 화면에 붙여넣기</p>
+      <div class="inline"><input id="tokenOut" type="text" readonly placeholder="연결 코드" style="height:38px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-family:ui-monospace,Consolas,monospace;font-size:12px"><button type="button" class="btn" id="tokenBtn">발급</button></div>
+    </div>
+    <div class="sec">
+      <h4>북마클릿 <small>확장을 못 깔 때</small></h4>
+      <p class="hint">아래 버튼을 크롬 <b>북마크바로 끌어다 놓으세요</b> (북마크바: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>). 누르면 작은 창이 잠깐 떴다 닫히며 저장돼요.</p>
+      <p style="margin:12px 0 0"><a class="bm" id="bmLink" href="#">⚓ Anchors에 저장</a></p>
+    </div>
+    <div class="actions"><span class="sp"></span><button type="button" class="btn primary" data-close>닫기</button></div>
+  </div>
+</div>
+
+
+<div class="overlay" id="pwDlg" hidden>
+  <form class="dialog" id="pwForm">
+    <h3>비밀번호 바꾸기</h3>
+    <p class="hint" id="pwHint" hidden>임시 비밀번호로 로그인했어요. 새 비밀번호로 바꿔 주세요.</p>
+    <input type="text" autocomplete="username" id="pwUser" hidden>
+    <label class="field"><span>지금 비밀번호</span><input id="fOldPw" type="password" required autocomplete="current-password"></label>
+    <label class="field"><span>새 비밀번호 (8자 이상)</span><input id="fNewPw" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label class="field"><span>새 비밀번호 확인</span><input id="fNewPw2" type="password" required minlength="8" autocomplete="new-password"></label>
+    <p class="hint" id="pwErr" style="color:var(--danger)"></p>
+    <div class="actions"><span class="sp"></span><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn primary">바꾸기</button></div>
+  </form>
+</div>
+
+<div class="overlay" id="adminDlg" hidden>
+  <div class="dialog wide">
+    <h3>사용자·가입 코드 관리</h3>
+    <label class="field"><span>가입 코드 — 이 코드를 아는 사람만 계정을 만들 수 있어요</span>
+      <div class="inline"><input id="fInvite" type="text" autocomplete="off" spellcheck="false"><button type="button" class="btn" id="inviteSave">저장</button></div>
+    </label>
+    <div class="field"><span>사용자</span><ul class="users" id="userList"></ul></div>
+    <div class="temp" id="tempBox" hidden></div>
+    <div class="actions"><span class="sp"></span><button type="button" class="btn primary" data-close>닫기</button></div>
+  </div>
+</div>
+
+<!-- 휴대폰: 링크를 길게 누르면 아래에서 올라오는 메뉴 -->
+<div class="overlay sheet-ov" id="linkSheet" hidden>
+  <div class="sheet" role="dialog" aria-label="링크 메뉴">
+    <div class="sheet-head"><span id="shFav"></span><div class="sheet-t"><b id="shTitle"></b><small id="shUrl"></small></div></div>
+    <button type="button" data-act="copy"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>주소 복사</button>
+    <button type="button" data-act="share" id="shShare"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>공유</button>
+    <button type="button" data-act="open"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg>새 탭으로 열기</button>
+    <button type="button" data-act="edit"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 00-4-4L4 16v4z"/></svg>고치기 · 옮기기</button>
+    <button type="button" class="cancel" data-close>취소</button>
+  </div>
+</div>
+
+<div class="selbar" id="selbar" hidden>
+  <b id="selN">0개 선택</b>
+  <select id="selMove" title="선택한 링크를 이 카테고리로 옮겨요"><option value="">카테고리로 이동…</option></select>
+  <button type="button" class="btn del" id="selDel">삭제</button>
+  <button type="button" class="btn" id="selClear">선택 해제</button>
+</div>
+
+<div class="trash" id="trash" hidden>
+  <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>
+  <span id="trashText">여기에 놓으면 삭제</span>
+</div>
+
+<div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastBtn" hidden>되돌리기</button></div>
+
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+const API = 'api.php';
+// 배포할 때마다 api.php 의 APP_VERSION 과 같이 올린다 (변경 이력 노트에 버전별로 기록)
+const APP_VERSION = '2.20.0';
+const APP_DATE = '2026-11-04';
+let serverVersion = '';
+function showVersion() {
+  const v = $('#ver');
+  const same = !serverVersion || serverVersion === APP_VERSION;
+  v.textContent = same
+    ? `Anchors ${APP_VERSION} · ${APP_DATE}`
+    : `화면 ${APP_VERSION} · 서버 ${serverVersion} — 버전이 달라요. index.html·api.php를 모두 올렸는지 확인하세요.`;
+  v.classList.toggle('warn', !same);
+  v.title = `화면 index.html ${APP_VERSION} / 서버 api.php ${serverVersion || '?'}`;
+}
+// 메뉴 → 업데이트 내역 (사용자에게 보이는 글). 버전을 올릴 때 맨 위에 추가한다.
+// items = 바뀐 점, fix: true = 자잘한 오류 수정('Bug fix' 한 줄로 표시)
+const CHANGES = [
+  { v: '2.18.0', d: '2026-11-02', items: ['글꼴에 A시네마L·리디바탕을 더했어요'] },
+  { v: '2.17.0', d: '2026-11-02', items: ['글꼴에 나눔스퀘어 네오·마루 부리·고운바탕을 더했어요'] },
+  { v: '2.16.0', d: '2026-10-25', items: ['검색한 링크가 없으면 Enter(또는 안내 줄 누르기)로 네이버에서 검색해요'] },
+  { v: '2.15.0', d: '2026-10-24', items: ['임시 보관함이 카테고리처럼 간단한 목록으로 바뀌어 자리를 덜 차지해요'] },
+  { v: '2.14.0', d: '2026-10-24', items: ['글꼴에 A시네마M 추가'] },
+  { v: '2.13.1', d: '2026-10-21', items: ['창이 좁을 때 위쪽 날짜 글자가 검색칸과 겹치지 않아요'], fix: true },
+  { v: '2.13.0', d: '2026-10-21', items: ['주소가 wherethelightis.link/anchors 로 바뀌었어요 (예전 주소로 들어와도 넘어가요)', '크롬 확장 1.0.1: ⚓ 버튼으로 저장할 카테고리를 고를 수 있어요', '크롬 확장 1.0.1: 새 탭에 Anchors가 열려요 (확장 설정에서 끌 수 있어요)'] },
+  { v: '2.12.1', d: '2026-10-08', fix: true },
+  { v: '2.12.0', d: '2026-10-08', items: ['메뉴에서 버전별 업데이트 내역을 볼 수 있어요'] },
+  { v: '2.11.4', d: '2026-10-08', fix: true },
+  { v: '2.11.3', d: '2026-10-07', items: ['아이콘이 안 보이던 일부 사이트에도 아이콘이 나와요'] },
+  { v: '2.11.2', d: '2026-10-07', items: ['휴대폰 좌우 스크롤 보기에서 한 화면에 두 열이 보여요'], fix: true },
+  { v: '2.11.1', d: '2026-10-07', fix: true },
+  { v: '2.11.0', d: '2026-10-07', items: ['글자 굵기 선택 (보통 · 중간 · 굵게)'] },
+  { v: '2.10.2', d: '2026-10-07', items: ['창을 줄이면 열 개수보다 카테고리 폭을 먼저 줄여요'] },
+  { v: '2.10.1', d: '2026-10-07', fix: true },
+  { v: '2.10.0', d: '2026-10-07', items: ['링크에 마우스를 올리면 오른쪽 끝에 주소 복사 버튼', '휴대폰에서 링크를 길게 누르면 메뉴 (주소 복사 · 공유 · 새 탭 · 고치기)'] },
+  { v: '2.9.0', d: '2026-10-07', items: ['휴대폰에서도 컴퓨터처럼 열을 나란히 두고 좌우로 밀어 보기 (메뉴 → 휴대폰 보기)'] },
+  { v: '2.8.0', d: '2026-10-07', items: ['휴대폰 화면', '홈 화면에 추가하면 앱처럼 열려요', '검색 결과에 긴 제목은 두 줄까지, 카테고리와 주소도 함께', '글꼴에 Pretendard GOV 추가'] },
+  { v: '2.7.1', d: '2026-10-07', items: ['통계의 많이 연 링크에서 지운 링크는 빠져요'], fix: true },
+  { v: '2.7.0', d: '2026-10-07', items: ['편집 모드에서 링크를 여러 개 골라 한꺼번에 옮기기 · 삭제'] },
+  { v: '2.6.2', d: '2026-10-07', fix: true },
+  { v: '2.6.1', d: '2026-10-07', fix: true },
+  { v: '2.6.0', d: '2026-10-07', items: ['페이지를 열면 기다리지 않고 바로 보드가 보여요', '서버에 연결되지 않아도 마지막으로 본 보드를 보여 줘요'] },
+  { v: '2.5.0', d: '2026-10-07', items: ['위쪽에 보드가 마지막으로 바뀐 시각 표시'] },
+  { v: '2.4.0', d: '2026-10-07', items: ['이미 있는 주소를 넣으면 어느 카테고리에 있는지 알려 줘요', '임시 보관함에 있던 링크면 맨 위로 올려요'] },
+  { v: '2.3.0', d: '2026-10-07', items: ['편집 모드에서 링크 · 카테고리를 아래 휴지통으로 끌어 삭제'] },
+  { v: '2.2.0', d: '2026-10-07', items: ['메뉴에서 글꼴 선택'] },
+  { v: '2.1.0', d: '2026-10-07', items: ['사이트 아이콘을 한 번 받아 두고 바로 표시', '링크 열기 방식 선택 (새 탭 / 이 탭)', '크롬 확장 설치 버튼', '메뉴 맨 아래에 버전 표시'] },
+  { v: '2.0.0', d: '2026-10-07', items: ['이름을 Anchors로 바꾸고 새 디자인', '임시 보관함', '통계 (연 횟수 · 사이트별 머문 시간)', '크롬 확장으로 보는 페이지 저장'] },
+  { v: '1.0.0', d: '2026-10-07', items: ['첫 버전: 카테고리별 링크 보드, 검색(초성 포함), 편집, 계정'] },
+];
+// 기능이 추가된 가장 최근 버전 — 아직 안 본 사람에게 메뉴 버튼에 점 표시 (Bug fix만 있는 버전은 점 없음)
+const NEWS_LATEST = (CHANGES.find((c) => c.items) || CHANGES[0]).v;
+function renderNewsDot() {
+  let seen = '';
+  try { seen = localStorage.getItem('lb-news') || ''; } catch (e) {}
+  const fresh = seen !== NEWS_LATEST;
+  $('#menuDot').hidden = !fresh;
+  $('#newsDot').hidden = !fresh;
+}
+function openNews() {
+  const list = $('#newsList');
+  list.textContent = '';
+  for (const c of CHANGES) {
+    const item = document.createElement('div');
+    item.className = 'news-item';
+    const head = document.createElement('div');
+    head.className = 'news-head';
+    const b = document.createElement('b'); b.textContent = c.v;
+    const d = document.createElement('span'); d.textContent = c.d.replace(/-/g, '.');
+    head.append(b, d);
+    if (c.v === APP_VERSION) { const n = document.createElement('span'); n.className = 'now'; n.textContent = '지금 버전'; head.append(n); }
+    item.append(head);
+    if (c.items) {
+      const ul = document.createElement('ul');
+      for (const t of c.items) { const li = document.createElement('li'); li.textContent = t; ul.append(li); }
+      item.append(ul);
+    }
+    if (c.fix) { const f = document.createElement('div'); f.className = 'news-fix'; f.textContent = 'Bug fix'; item.append(f); }
+    list.append(item);
+  }
+  list.scrollTop = 0;
+  try { localStorage.setItem('lb-news', NEWS_LATEST); } catch (e) {}
+  renderNewsDot();
+  $('#menu').hidden = true;
+  showDlg('#newsDlg', '#newsDlg [data-close]');
+}
+const MIN_COL = 120; // 한 열의 최소 폭 — 이보다 좁아져야 열을 하나 뺀다 (1100px 창에 7열)
+
+let rev = 0;
+let data = { columns: 6, categories: [] };
+let editing = false;
+const selected = new Set(); // 편집 모드에서 고른 링크 id (여러 개 삭제·이동)
+let lastSel = null;
+let dirty = false, saving = false, again = false;
+
+/* ---------- 서버 ---------- */
+async function api(a, body, extra = '') {
+  const opt = body === undefined
+    ? { credentials: 'same-origin' }
+    : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'links' }, body: JSON.stringify(body) };
+  const r = await fetch(`${API}?a=${a}${extra}`, opt);
+  let j = {};
+  try { j = await r.json(); } catch (e) {}
+  return { status: r.status, ok: r.ok, ...j };
+}
+
+let me = { user: '', admin: false };
+let firstUser = false;
+
+async function boot() {
+  const s = await api('state').catch(() => null);
+  if (!s) {
+    // 서버가 안 될 때: 미리 그려 둔 보드가 있으면 그대로 두고(링크는 열 수 있게) 오프라인 표시만
+    if (!$('#app').hidden) return setStatus('오프라인 — 마지막으로 본 보드', true);
+    return showLogin('서버에 연결할 수 없어요.');
+  }
+  serverVersion = s.version || '2.0 이하';
+  showVersion();
+  if (serverVersion !== APP_VERSION) console.warn(`[Anchors] 화면 ${APP_VERSION} / 서버 ${serverVersion} — 버전 불일치`);
+  if (s.auth) { me = { user: s.user, admin: s.admin }; return start(); }
+  clearSnap(); // 로그인이 풀렸으면 미리 그려 둔 보드도 지운다
+  firstUser = !!s.firstUser;
+  if (!s.httpsOk) return showLogin('HTTPS 주소(https://)로 접속해 주세요.');
+  $('#pkRow').hidden = !s.passkey;
+  $('#pkMore').href = '/auth/?next=' + encodeURIComponent(location.pathname);
+  showLogin(firstUser ? '첫 계정을 만들면 관리자가 돼요' : '', firstUser);
+}
+
+let signupMode = false;
+function showLogin(msg = '', signup = false) {
+  signupMode = signup;
+  $('#app').hidden = true;
+  $('#login').hidden = false;
+  $('#loginMsg').textContent = msg || (signup ? '아이디와 비밀번호를 정하세요' : '자주 가는 곳을 한 곳에 묶어 두세요');
+  $('#pw2').hidden = $('#invite').hidden = !signup;
+  $('#pw2').required = signup;
+  $('#invite').required = signup && !firstUser;
+  $('#invite').placeholder = firstUser ? '가입 코드 (집 와이파이면 비워 두세요)' : '가입 코드';
+  $('#pw').autocomplete = signup ? 'new-password' : 'current-password';
+  $('#pw').placeholder = signup ? '비밀번호 (8자 이상)' : '비밀번호';
+  $('#loginBtn').textContent = signup ? '계정 만들기' : '로그인';
+  $('#switchMode').textContent = signup ? '이미 계정이 있어요 · 로그인' : '처음이세요? 계정 만들기';
+  $('#switchMode').hidden = firstUser;
+  $('#loginErr').textContent = '';
+  setTimeout(() => ($('#uid').value ? $('#pw') : $('#uid')).focus(), 50);
+}
+$('#switchMode').onclick = () => showLogin('', !signupMode);
+$('#pkBtn').onclick = async () => {
+  $('#loginErr').textContent = '';
+  if (!window.WLAuth) return ($('#loginErr').textContent = '패스키 모듈을 불러오지 못했어요.');
+  $('#pkBtn').disabled = true;
+  try { await WLAuth.login(); boot(); }
+  catch (err) { $('#loginErr').textContent = err.message; }
+  $('#pkBtn').disabled = false;
+};
+
+$('#loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const user = $('#uid').value.trim().toLowerCase();
+  const pw = $('#pw').value;
+  $('#loginErr').textContent = '';
+  if (signupMode) {
+    if (!/^[a-z0-9][a-z0-9_-]{2,19}$/.test(user)) return ($('#loginErr').textContent = '아이디는 영문 소문자·숫자·-·_ 3~20자로 해주세요.');
+    if (pw.length < 8) return ($('#loginErr').textContent = '비밀번호는 8자 이상으로 해주세요.');
+    if (pw !== $('#pw2').value) return ($('#loginErr').textContent = '두 비밀번호가 달라요.');
+  }
+  $('#loginBtn').disabled = true;
+  const r = await api(signupMode ? 'signup' : 'login', { user, password: pw, invite: $('#invite').value.trim() }).catch(() => ({ error: '연결에 실패했어요.' }));
+  $('#loginBtn').disabled = false;
+  if (r.ok) { $('#pw').value = $('#pw2').value = $('#invite').value = ''; return boot(); }
+  $('#loginErr').textContent = r.error || '실패했어요.';
+  $('#pw').select();
+});
+
+// 북마클릿이 연 작은 창: ?add=<주소>&t=<제목> → 보관함에 넣고 닫는다
+const params = new URLSearchParams(location.search);
+let pendingAdd = params.get('add') ? { url: params.get('add'), title: params.get('t') || '' } : null;
+const isPopup = window.name === 'lbadd';
+if (pendingAdd) history.replaceState(null, '', location.pathname);
+
+// 서버 add 의 중복 응답 {dup: 있는 곳, moved: 인박스라 맨 위로 올렸는지}
+const dupMsg = (r) => (r.moved ? `이미 '${r.dup}'에 있어서 맨 위로 올렸어요.` : `이미 '${r.dup}'에 있어요.`);
+
+function popupDone(r) {
+  $('#login').hidden = true;
+  $('#app').hidden = true;
+  $('#done').hidden = false;
+  // r.ok 는 HTTP 성공 여부라 중복일 때도 true → dup을 먼저 본다
+  $('#doneTitle').textContent = r.dup ? '이미 있어요' : r.ok ? '보관함에 저장했어요' : '저장하지 못했어요';
+  $('#doneMsg').textContent = r.dup ? dupMsg(r) : r.ok ? r.title || '' : r.error || '';
+  setTimeout(() => window.close(), r.ok || r.dup ? 1300 : 4000);
+}
+
+async function start() {
+  if (pendingAdd) {
+    const p = pendingAdd;
+    pendingAdd = null;
+    const a = await api('add', p).catch(() => ({ error: '연결에 실패했어요.' }));
+    if (a.status === 401) { pendingAdd = p; return boot(); }
+    if (isPopup) return popupDone(a);
+    setTimeout(() => toast(a.dup ? dupMsg(a) : a.ok ? '임시 보관함에 저장했어요.' : a.error || '저장하지 못했어요.'), 300);
+  }
+  const r = await api('load');
+  if (r.status === 401) return boot();
+  loadStats();
+  // 미리 그려 둔 보드에서 그사이 바꾼 게 있으면(dirty) 서버 것으로 덮지 않는다 — 저장 시 rev 비교로 맞춘다
+  if (!dirty) {
+    rev = r.rev || 0;
+    data = normalize(r.data);
+  }
+  setUpdated(r.updated);
+  saveSnap();
+  editing = false;
+  $('#login').hidden = true;
+  $('#app').hidden = false;
+  $('#who').innerHTML = '';
+  $('#who').append('로그인: ', Object.assign(document.createElement('b'), { textContent: me.user }), me.admin ? ' · 관리자' : '');
+  $('#adminBtn').hidden = !me.admin;
+  render();
+  if (r.mustChange) openPwDlg(true);
+}
+
+function normalize(d) {
+  d = d && typeof d === 'object' ? d : {};
+  const cats = Array.isArray(d.categories) ? d.categories : [];
+  return {
+    title: String(d.title || 'Links').slice(0, 40),
+    columns: Math.min(10, Math.max(1, +d.columns || 6)),
+    tray: (Array.isArray(d.tray) ? d.tray : []).map((l) => ({ id: l.id || uid(), title: String(l.title || l.url || ''), url: String(l.url || ''), added: l.added || '' })),
+    categories: cats.map((c) => ({
+      id: c.id || uid(), name: String(c.name || '이름 없음'), col: +c.col || 0, collapsed: !!c.collapsed,
+      links: (Array.isArray(c.links) ? c.links : []).map((l) => ({ id: l.id || uid(), title: String(l.title || l.url || ''), url: String(l.url || '') })),
+    })),
+  };
+}
+
+function setStatus(t, err = false) {
+  const s = $('#status');
+  s.textContent = t;
+  s.classList.toggle('err', err);
+}
+
+// 마지막으로 본 보드를 브라우저에 저장(lb-snap) → 새 페이지에서 서버 응답 전에 바로 그린다. 로그아웃하면 지운다
+let snapTimer;
+function saveSnap() {
+  clearTimeout(snapTimer);
+  snapTimer = setTimeout(() => {
+    if (!me.user) return;
+    try { localStorage.setItem('lb-snap', JSON.stringify({ user: me.user, admin: me.admin, rev, updated: updatedAt, data })); } catch (e) {}
+  }, 500);
+}
+function clearSnap() { try { localStorage.removeItem('lb-snap'); } catch (e) {} }
+
+// 상단 "마지막 변경 …": 서버가 기록한 '보드가 마지막으로 바뀐 시각' (어느 기기·확장에서 바꿨든)
+let updatedAt = '';
+function fmtUpdated(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(new Date()) - day(d)) / 864e5);
+  if (diff === 0) return `오늘 ${hm}`;
+  if (diff === 1) return `어제 ${hm}`;
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 ${hm}`;
+}
+function setUpdated(iso) {
+  if (iso) updatedAt = iso;
+  const s = $('#status');
+  if (dirty || saving || s.classList.contains('err')) return; // 저장 중·오류 표시는 그대로 둔다
+  const t = updatedAt ? fmtUpdated(updatedAt) : '';
+  setStatus(t ? `마지막 변경 ${t}` : '');
+  s.title = updatedAt ? `보드가 마지막으로 바뀐 시각 (어느 기기에서든): ${new Date(updatedAt).toLocaleString('ko-KR')}` : '';
+}
+
+let saveTimer;
+function scheduleSave() {
+  dirty = true;
+  setStatus('저장 중…');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flush, 350);
+}
+
+async function flush() {
+  if (saving) { again = true; return; }
+  saving = true;
+  let retry = false;
+  try {
+    const r = await api('save', { rev, data });
+    if (r.status === 409) {
+      rev = r.rev; data = normalize(r.data); dirty = false; render();
+      setStatus(''); saving = false; setUpdated(r.updated); saveSnap();
+      toast('다른 기기에서 바뀐 내용을 불러왔어요. 방금 한 변경은 다시 해주세요.');
+    } else if (r.status === 401) {
+      saving = false; return boot();
+    } else if (!r.ok) {
+      setStatus('저장 실패', true); toast(r.error || '저장하지 못했어요.'); retry = true;
+    } else {
+      rev = r.rev; dirty = false;
+      setStatus(''); saving = false;
+      setUpdated(r.updated || new Date().toISOString());
+      saveSnap();
+    }
+  } catch (e) {
+    setStatus('오프라인 — 저장 대기', true); retry = true;
+  }
+  saving = false;
+  if (again) { again = false; flush(); }
+  else if (retry) { clearTimeout(saveTimer); saveTimer = setTimeout(flush, 5000); }
+}
+
+// 다른 기기에서 고친 내용을 탭으로 돌아올 때 반영
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible' || $('#app').hidden || dirty || saving) return;
+  const r = await api('load').catch(() => null);
+  if (r && r.ok && r.rev !== rev && !dirty) { rev = r.rev; data = normalize(r.data); render(); setUpdated(r.updated); saveSnap(); }
+});
+window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- 변경 + 되돌리기 ---------- */
+const clone = (o) => JSON.parse(JSON.stringify(o));
+function commit(fn, undoMsg) {
+  const before = clone(data);
+  fn(data);
+  render();
+  scheduleSave();
+  if (undoMsg) toast(undoMsg, () => { data = before; render(); scheduleSave(); });
+}
+
+let toastTimer;
+function toast(msg, undo) {
+  $('#toastMsg').textContent = msg;
+  const b = $('#toastBtn');
+  b.hidden = !undo;
+  b.onclick = () => { $('#toast').hidden = true; undo && undo(); };
+  $('#toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => ($('#toast').hidden = true), undo ? 7000 : 4000);
+}
+
+/* ---------- 그리기 ---------- */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+// 임시 보관함은 화면 맨 위에 따로 그리는 '특별 카테고리'다. links 배열은 data.tray 그 자체.
+const TRAY = '__tray';
+const trayCat = () => ({ id: TRAY, name: '임시 보관함', links: data.tray });
+const catOf = (id) => (id === TRAY ? trayCat() : data.categories.find((c) => c.id === id));
+const allCats = () => [trayCat(), ...data.categories];
+function findLink(id) {
+  for (const c of allCats()) {
+    const i = c.links.findIndex((l) => l.id === id);
+    if (i >= 0) return { cat: c, idx: i, link: c.links[i] };
+  }
+  return null;
+}
+
+function svg(path, cls = 'i') {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('class', cls);
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.innerHTML = path;
+  return s;
+}
+
+function hostOf(url) {
+  try { return new URL(url).hostname; } catch (e) { return ''; }
+}
+function isPublicHost(h) {
+  return h.includes('.') && !/^(\d+\.){3}\d+$/.test(h) && !/\.(local|lan|internal|corp)$/.test(h);
+}
+const PALETTE = ['#e5484d', '#f76b15', '#d6a000', '#30a46c', '#12a594', '#0090ff', '#3e63dd', '#8e4ec6', '#d6409f', '#6f6e77'];
+function letterIcon(title, host) {
+  const s = document.createElement('span');
+  s.className = 'fav letter';
+  const ch = (title || host || '?').trim().charAt(0).toUpperCase();
+  s.textContent = ch;
+  let h = 0;
+  for (const c of host || title) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  s.style.setProperty('--c', PALETTE[h % PALETTE.length]);
+  return s;
+}
+// 아이콘은 NAS(api.php?a=icon)가 사이트에서 직접 받아 저장해 둔 것을 쓴다.
+// 처음엔 NAS가 사이트마다 받으러 가므로 한꺼번에 몰리지 않게 4개씩 차례로 요청한다.
+// 받은 아이콘은 이 브라우저에 기억해 두고(lb-icons) 다음부터는 글자 없이 바로 <img>로 그린다.
+//   ok:  { host: 버전 }  — 버전이 바뀌면 주소의 &v= 가 바뀌어 브라우저가 새로 받는다
+//   bad: { host: 시각 }  — 아이콘 없는 사이트, 7일 동안은 묻지 않는다
+const iconMem = (() => {
+  try { const m = JSON.parse(localStorage.getItem('lb-icons') || '{}'); return { ok: m.ok || {}, bad: m.bad || {} }; } catch (e) { return { ok: {}, bad: {} }; }
+})();
+let iconMemTimer;
+function saveIconMem() {
+  clearTimeout(iconMemTimer);
+  iconMemTimer = setTimeout(() => { try { localStorage.setItem('lb-icons', JSON.stringify(iconMem)); } catch (e) {} }, 1000);
+}
+const iconOk = new Set(Object.keys(iconMem.ok));
+// 서버 저장소에 아이콘을 따로 넣었을 때(예: Papaly에 남은 아이콘) 그 전에 기억한 '없음'은 한 번 다시 받아 본다.
+// 다시 받을 때는 주소에 &v=r1 을 붙여 브라우저에 캐시된 404를 피한다
+const ICON_RECHECK = Date.parse('2026-10-07T20:00:00+09:00');
+const iconRetry = new Set(Object.keys(iconMem.bad).filter((h) => iconMem.bad[h] < ICON_RECHECK));
+const iconBad = new Set(Object.keys(iconMem.bad).filter((h) => !iconRetry.has(h) && Date.now() - iconMem.bad[h] < 7 * 864e5));
+const iconQ = [];
+let iconBusy = 0;
+// 아이콘 단위: 보통은 사이트(호스트). 단, Anchors와 같은 NAS에 있는 앱(예: /bookfinder/)은 '호스트/첫 폴더'
+function iconKey(url) {
+  const h = hostOf(url);
+  if (h && h === location.hostname) {
+    try { const s = new URL(url).pathname.split('/')[1]; if (s) return h + '/' + s; } catch (e) {}
+  }
+  return h;
+}
+// 서버에 물어볼 주소: 사이트 첫 화면, 또는 같은 NAS 앱의 폴더
+function iconTarget(url) {
+  try {
+    const u = new URL(url);
+    const k = iconKey(url);
+    return k.includes('/') ? `${u.origin}/${k.split('/')[1]}/` : u.origin;
+  } catch (e) { return ''; }
+}
+function iconSrc(key, url) {
+  const v = iconMem.ok[key] || (iconRetry.has(key) ? 'r1' : 0);
+  return `${API}?a=icon&u=${encodeURIComponent(iconTarget(url))}` + (v && v !== 1 ? `&v=${v}` : '');
+}
+// 링크를 열 때: 그 사이트 아이콘이 7일 넘게 묵었으면 NAS가 뒤에서 다시 받아 본다. 바뀌었으면 버전을 올린다
+function refreshIcon(url) {
+  const host = hostOf(url);
+  if (!host || !isPublicHost(host)) return;
+  const key = iconKey(url);
+  fetch(`${API}?a=icon&refresh=1&u=${encodeURIComponent(iconTarget(url))}`, { credentials: 'same-origin', keepalive: true })
+    .then((r) => r.json())
+    .then((j) => {
+      if (!j.changed) return;
+      iconMem.ok[key] = Date.now();
+      delete iconMem.bad[key];
+      delete iconPix[key]; // 바뀐 아이콘은 새로 받아 다시 저장
+      saveIconPix();
+      iconBad.delete(key);
+      iconOk.add(key);
+      saveIconMem();
+    })
+    .catch(() => {});
+}
+
+// 아이콘 이미지 자체를 브라우저에 저장(lb-iconpix: {key: data URL}) → 새 페이지에서도 글자와 같은 순간에 그린다.
+// 사이트 아이콘은 수백 KB짜리도 있어서(여러 크기를 담은 .ico 등) 32×32 PNG로 줄여 저장한다(1~2KB). 공간이 모자라면 절반을 비운다.
+// 2.7.1: 투명 아이콘 검사를 넣으며 저장본을 새로 만든다(lb-iconpix2). 예전 저장본은 지운다
+try { localStorage.removeItem('lb-iconpix'); } catch (e) {}
+const iconPix = (() => { try { return JSON.parse(localStorage.getItem('lb-iconpix2') || '{}'); } catch (e) { return {}; } })();
+let iconPixTimer;
+function saveIconPix() {
+  clearTimeout(iconPixTimer);
+  iconPixTimer = setTimeout(() => {
+    try { localStorage.setItem('lb-iconpix2', JSON.stringify(iconPix)); }
+    catch (e) {
+      const keys = Object.keys(iconPix);
+      keys.slice(0, Math.ceil(keys.length / 2)).forEach((k) => delete iconPix[k]);
+      try { localStorage.setItem('lb-iconpix2', JSON.stringify(iconPix)); } catch (e2) {}
+    }
+  }, 1500);
+}
+const pixPending = new Set();
+function keepIconPix(key, src) {
+  if (iconPix[key] || pixPending.has(key)) return;
+  pixPending.add(key);
+  // 방금 받은 같은 주소라 보통 브라우저 캐시에서 바로 나온다. 같은 사이트(api.php)라 canvas 로 읽을 수 있다
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const S = 32;
+      const c = document.createElement('canvas');
+      c.width = c.height = S;
+      const g = c.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      const w = img.naturalWidth || S, h = img.naturalHeight || S; // SVG는 크기가 없을 수 있다
+      const k = Math.min(S / w, S / h);
+      g.drawImage(img, (S - w * k) / 2, (S - h * k) / 2, w * k, h * k);
+      // 완전히 투명한 아이콘(예: 빈 favicon.ico)은 '아이콘 없음'으로 → 글자 아이콘
+      const px = g.getImageData(0, 0, S, S).data;
+      let ink = 0;
+      for (let p = 3; p < px.length; p += 4) ink += px[p];
+      if (ink < 255 * 8) {
+        iconOk.delete(key);
+        iconBad.add(key);
+        iconMem.bad[key] = Date.now();
+        delete iconMem.ok[key];
+        saveIconMem();
+        document.querySelectorAll(`a.link[data-id]`).forEach((a) => {
+          const f = findLink(a.dataset.id);
+          const im = a.querySelector('img.fav');
+          if (f && im && iconKey(f.link.url) === key) im.replaceWith(letterIcon(f.link.title, hostOf(f.link.url)));
+        });
+      } else {
+        const d = c.toDataURL('image/png');
+        if (d.length < 20000) { iconPix[key] = d; saveIconPix(); }
+      }
+    } catch (e) {}
+    pixPending.delete(key);
+  };
+  img.onerror = () => pixPending.delete(key);
+  img.src = src;
+}
+function iconImg(src, key) {
+  const img = new Image(16, 16);
+  img.className = 'fav';
+  img.alt = '';
+  img.decoding = 'sync';
+  img.src = (key && iconPix[key]) || src;
+  if (key && !iconPix[key]) keepIconPix(key, src);
+  return img;
+}
+// 대기열 항목: {host, src, holder(글자 아이콘)}. 받으면 글자 아이콘을 이미지로 바꿔 끼운다
+function pumpIcons() {
+  while (iconBusy < 4 && iconQ.length) {
+    const job = iconQ.shift();
+    if (!job.holder.isConnected) continue;
+    if (iconBad.has(job.host)) continue;
+    if (iconOk.has(job.host)) { job.holder.replaceWith(iconImg(job.src, job.host)); continue; }
+    iconBusy++;
+    const probe = new Image();
+    probe.onload = () => {
+      iconBusy--;
+      iconOk.add(job.host);
+      if (!iconMem.ok[job.host]) { iconMem.ok[job.host] = iconRetry.has(job.host) ? 'r1' : 1; delete iconMem.bad[job.host]; saveIconMem(); }
+      if (job.holder.isConnected) job.holder.replaceWith(iconImg(job.src, job.host));
+      // 같은 사이트를 기다리던 다른 자리도 바로 바꾼다
+      for (const j of iconQ) if (j.host === job.host && j.holder.isConnected) j.holder.replaceWith(iconImg(j.src, j.host));
+      pumpIcons();
+    };
+    probe.onerror = () => { iconBusy--; iconBad.add(job.host); iconMem.bad[job.host] = Date.now(); delete iconMem.ok[job.host]; saveIconMem(); pumpIcons(); };
+    probe.src = job.src;
+  }
+}
+function favicon(link) {
+  const host = hostOf(link.url);
+  const letter = letterIcon(link.title, host);
+  if (!host || !isPublicHost(host)) return letter;
+  const key = iconKey(link.url);
+  if (iconBad.has(key)) return letter;
+  const src = iconSrc(key, link.url);
+  if (iconPix[key] || iconOk.has(key)) return iconImg(src, key);
+  iconQ.push({ host: key, src, holder: letter });
+  setTimeout(pumpIcons, 0);
+  return letter;
+}
+
+function safeUrl(u) {
+  return /^(https?|ftp|file):/i.test(u) ? u : '#';
+}
+
+function linkEl(link) {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.className = 'link';
+  a.href = safeUrl(link.url);
+  a.target = linkTarget();
+  a.rel = 'noopener noreferrer';
+  a.title = `${link.title}\n${link.url}`;
+  a.dataset.id = link.id;
+  a.draggable = editing;
+  const t = document.createElement('span');
+  t.className = 't';
+  t.textContent = link.title;
+  // 편집 모드에서 아이콘 자리에 나타나는 선택 체크박스
+  const box = document.createElement('span');
+  box.className = 'sel-box';
+  box.title = '선택 (Shift+클릭: 범위)';
+  if (selected.has(link.id)) a.classList.add('selected');
+  // 마우스를 올리면 오른쪽 끝에 나타나는 '주소 복사' (편집 모드에서는 숨김)
+  const cp = document.createElement('span');
+  cp.className = 'copy';
+  cp.title = '주소 복사';
+  cp.setAttribute('role', 'button');
+  cp.append(svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>'));
+  a.append(box, favicon(link), t, cp, svg('<path d="M4 20h4L18.5 9.5a2.1 2.1 0 00-4-4L4 16v4z"/>', 'i ed'));
+  a.querySelector('.ed').style.width = a.querySelector('.ed').style.height = '14px';
+  li.append(a);
+  return li;
+}
+
+function cardEl(cat) {
+  const card = document.createElement('section');
+  card.className = 'card' + (cat.collapsed && !editing ? ' collapsed' : '');
+  card.dataset.cat = cat.id;
+  const head = document.createElement('div');
+  head.className = 'card-head';
+  head.draggable = editing;
+  const h2 = document.createElement('h2');
+  h2.textContent = cat.name;
+  const n = document.createElement('span');
+  n.className = 'n';
+  n.textContent = cat.links.length;
+  const all = document.createElement('button');
+  all.type = 'button';
+  all.className = 'sel-all';
+  all.textContent = '전체 선택';
+  head.append(svg('<path d="M7 9l5 5 5-5"/>', 'i chev'), h2, all, n);
+  const ul = document.createElement('ul');
+  for (const l of cat.links) ul.append(linkEl(l));
+  const add = document.createElement('button');
+  add.className = 'add-link';
+  add.append(svg('<path d="M12 5v14M5 12h14"/>'), '링크 추가');
+  add.querySelector('svg').style.cssText = 'width:16px;height:16px';
+  add.onclick = () => openLinkDlg(null, cat.id);
+  card.append(head, ul, add);
+  return card;
+}
+
+let lastCols = 0;
+// 화면에 들어가는 열 개수 (설정한 열 개수보다 많을 수는 없다). 간격은 CSS의 실제 값을 쓴다
+// 휴대폰 보기: 'scroll' = 데스크탑처럼 모든 열을 나란히 두고 보드를 좌우로 민다(기본), 'list' = 한 줄로 길게. 기기별(lb-mview)
+const isPhone = () => window.matchMedia('(max-width: 760px)').matches;
+function mobileView() { try { return localStorage.getItem('lb-mview') === 'list' ? 'list' : 'scroll'; } catch (e) { return 'scroll'; } }
+const hScroll = () => isPhone() && mobileView() === 'scroll';
+function colCount() {
+  if (hScroll()) return data.columns; // 좌우 스크롤: 화면 폭과 상관없이 설정한 열 전부
+  if (isPhone()) return 1; // 한 줄 보기
+  const b = $('#board');
+  const w = b.clientWidth || window.innerWidth - 48;
+  const gap = parseFloat(getComputedStyle(b).columnGap) || 40;
+  return Math.max(1, Math.min(data.columns, Math.floor((w + gap) / (MIN_COL + gap))));
+}
+
+function render() {
+  document.body.classList.toggle('editing', editing);
+  document.body.classList.toggle('hscroll', hScroll());  $('#editBtn').classList.toggle('on', editing);
+  $('#editbar').hidden = !editing;
+  $('#colN').textContent = data.columns;
+  $('#welcome').hidden = editing || data.tray.length > 0 || data.categories.some((c) => c.links.length);
+  renderTray();
+  const board = $('#board');
+  const n = colCount();
+  lastCols = n;
+  $('#chips').style.setProperty('--tray-cols', n); // 보관함 목록도 보드와 같은 열로
+  board.textContent = '';
+  const cols = Array.from({ length: n }, (_, i) => {
+    const d = document.createElement('div');
+    d.className = 'col';
+    d.dataset.col = i;
+    board.append(d);
+    return d;
+  });
+  if (n >= data.columns) {
+    // 넓은 화면: 저장된 열 위치 그대로
+    for (const c of data.categories) cols[Math.min(c.col, n - 1)].append(cardEl(c));
+  } else {
+    // 좁은 화면: 각 열의 첫째 → 둘째 … 순서로 가장 짧은 열에 채운다 (원래 맨 위에 있던 카테고리가 맨 위 줄에 남게)
+    const rank = {}, seen = {};
+    for (const c of data.categories) rank[c.id] = seen[c.col] = (seen[c.col] ?? -1) + 1;
+    const order = data.categories.map((c, i) => [c, i]).sort((a, b) => rank[a[0].id] - rank[b[0].id] || a[0].col - b[0].col || a[1] - b[1]).map((x) => x[0]);
+    const h = new Array(n).fill(0);
+    for (const c of order) {
+      const k = n === 1 ? 0 : h.indexOf(Math.min(...h));
+      cols[k].append(cardEl(c));
+      h[k] += 48 + (c.collapsed ? 0 : c.links.length * 30);
+    }
+  }
+  // 빈 열: 편집 모드에서 점선 자리로 보인다
+  for (const c of cols) {
+    if (!c.querySelector('.card')) {
+      const e = document.createElement('div');
+      e.className = 'col-empty';
+      e.textContent = '여기로 카테고리를 끌어 오세요';
+      c.append(e);
+    }
+  }
+  // 설정한 열 개수를 화면에 다 못 보여 줄 때 편집 안내줄에 알려 준다
+  $('#editNarrow').hidden = n >= data.columns;
+  $('#editNarrow').textContent = `화면 폭이 좁아 ${data.columns}열 중 ${n}열로 보여요. 카테고리를 다른 카테고리 위·아래에 놓으면 그 열로 옮겨져요.`;
+  const addCat = document.createElement('button');
+  addCat.className = 'add-cat';
+  addCat.append(svg('<path d="M12 5v14M5 12h14"/>'), '카테고리 추가');
+  addCat.onclick = () => openCatDlg(null, n >= data.columns ? cols.length - 1 : data.columns - 1);
+  cols[cols.length - 1].append(addCat);
+  renderCatNav();
+  renderSel();
+}
+
+// 모바일 상단의 카테고리 바로가기 (열 순서대로). 누르면 그 카테고리로 스크롤
+function renderCatNav() {
+  const nav = $('#catnav');
+  nav.textContent = '';
+  const order = data.categories.map((c, i) => [c, i]).sort((a, b) => a[0].col - b[0].col || a[1] - b[1]).map((x) => x[0]);
+  const items = (data.tray.length ? [[TRAY, `📥 보관함 ${data.tray.length}`]] : []).concat(order.map((c) => [c.id, c.name]));
+  for (const [id, name] of items) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = name;
+    b.onclick = () => {
+      if (id === TRAY && !trayOpen()) setTrayOpen(true);
+      const el = document.querySelector(`[data-cat="${CSS.escape(id)}"]`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'start' }); // 좌우 스크롤 보기면 그 열로 옆으로도
+    };
+    nav.append(b);
+  }
+}
+
+/* ---------- 임시 보관함 ---------- */
+let freshId = null;
+function trayOpen() { try { return localStorage.getItem('lb-tray') !== '0'; } catch (e) { return true; } }
+function setTrayOpen(on) { try { localStorage.setItem('lb-tray', on ? '1' : '0'); } catch (e) {} renderTray(); }
+function renderTray() {
+  const n = data.tray.length;
+  $('#trayBadge').hidden = !n;
+  $('#trayBadge').textContent = n > 99 ? '99+' : n;
+  $('#trayBtn').classList.toggle('on', trayOpen());
+  // 편집 모드에서는 카테고리 링크를 보관함으로 되돌려 놓을 수 있게 항상 보여 준다
+  $('#tray').hidden = !(trayOpen() || editing);
+  $('#trayN').textContent = n || '';
+  $('#trayEmpty').hidden = n > 0;
+  const box = $('#chips');
+  box.textContent = '';
+  for (const l of data.tray) {
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (l.id === freshId ? ' fresh' : '');
+    const a = linkEl(l).firstChild;
+    a.draggable = true;
+    const acts = document.createElement('span');
+    acts.className = 'acts';
+    const sort = document.createElement('button');
+    sort.dataset.act = 'sort';
+    sort.dataset.id = l.id;
+    sort.title = '카테고리 고르기';
+    sort.append(svg('<path d="M3 7h18M6 12h12M10 17h4"/>'));
+    const del = document.createElement('button');
+    del.dataset.act = 'del';
+    del.dataset.id = l.id;
+    del.title = '보관함에서 지우기';
+    del.append(svg('<path d="M6 6l12 12M18 6L6 18"/>'));
+    acts.append(sort, del);
+    chip.append(a, acts);
+    box.append(chip);
+  }
+  freshId = null;
+}
+// 보관함은 페이지 맨 위에 있다 — 스크롤을 내린 상태면 열면서(또는 이미 열려 있으면 닫지 않고) 맨 위로 올라간다
+function trayInView() {
+  const r = $('#tray').getBoundingClientRect();
+  const top = $('header').getBoundingClientRect().bottom;
+  return !$('#tray').hidden && r.bottom > top + 24 && r.top < innerHeight - 24;
+}
+function toggleTray() {
+  if (trayOpen() && trayInView()) { setTrayOpen(false); return; }
+  if (!trayOpen()) setTrayOpen(true);
+  if (!trayInView()) window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+$('#trayBtn').onclick = toggleTray;
+$('#trayClose').onclick = () => setTrayOpen(false);
+$('#chips').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  e.preventDefault();
+  const f = findLink(b.dataset.id);
+  if (!f) return;
+  if (b.dataset.act === 'sort') return openLinkDlg(f.link.id, null, '', true);
+  commit(() => f.cat.links.splice(f.idx, 1), `'${f.link.title}' 지웠어요.`);
+});
+
+// 이미 있는 주소인지 (쿼리·끝 슬래시 차이 정도는 같은 것으로)
+const urlKey = (u) => u.trim().replace(/^https?:\/\/(www\.)?/i, '').replace(/[#/]+$/, '').toLowerCase();
+// 같은 주소의 링크 찾기 → {cat, idx, link} (exceptId: 고치는 중인 자기 자신은 빼고)
+function findByUrl(url, exceptId) {
+  const k = urlKey(url);
+  for (const c of allCats()) {
+    const i = c.links.findIndex((l) => l.id !== exceptId && urlKey(l.url) === k);
+    if (i >= 0) return { cat: c, idx: i, link: c.links[i] };
+  }
+  return null;
+}
+// '인박스' = 임시 보관함 또는 이름이 Inbox/인박스인 카테고리
+const isInbox = (c) => c.id === TRAY || /^(inbox|인박스)$/i.test(c.name.trim());
+
+// 그 링크가 있는 곳을 보여 준다: 접힌 카테고리·보관함은 펼치고, 화면 가운데로 옮겨 반짝이게
+function flashLink(id) {
+  const f = findLink(id);
+  if (!f) return;
+  if (f.cat.id === TRAY) { if (!trayOpen()) setTrayOpen(true); }
+  else if (f.cat.collapsed) { f.cat.collapsed = false; render(); scheduleSave(); }
+  setTimeout(() => {
+    const a = document.querySelector(`a.link[data-id="${CSS.escape(id)}"]`);
+    if (!a) return;
+    const el = a.closest('.chip') || a;
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  }, 60);
+}
+
+// 이미 있는 링크를 넣으려 할 때: 인박스면 맨 위로 올리고, 아니면 어디 있는지만 알린다
+function handleExisting(f) {
+  if (isInbox(f.cat) && f.idx > 0) {
+    commit(() => { f.cat.links.splice(f.idx, 1); f.cat.links.unshift(f.link); });
+    toast(`이미 '${f.cat.name}'에 있어서 맨 위로 올렸어요.`);
+  } else if (isInbox(f.cat)) {
+    toast(`이미 '${f.cat.name}' 맨 위에 있어요.`);
+  } else {
+    toast(`이미 '${f.cat.name}'에 있어요.`);
+  }
+  flashLink(f.link.id);
+}
+
+// 창 없이 바로 보관함에 넣는다. 제목은 나중에 채운다.
+async function quickSave(url, title = '') {
+  url = normUrl(url);
+  if (!/^https?:\/\//i.test(url)) return toast('http(s) 주소만 저장할 수 있어요.');
+  const ex = findByUrl(url);
+  if (ex) { handleExisting(ex); return 'dup'; }
+  const link = { id: uid(), title: title.trim() || hostOf(url), url, added: new Date().toISOString().slice(0, 16) };
+  freshId = link.id;
+  commit((D) => D.tray.unshift(link), `임시 보관함에 저장했어요.`);
+  if (!trayOpen()) setTrayOpen(true);
+  if (!title.trim()) {
+    const r = await api('title', undefined, '&url=' + encodeURIComponent(url)).catch(() => ({}));
+    const f = findLink(link.id);
+    if (r.title && f && f.link.title === hostOf(url)) { f.link.title = r.title; render(); scheduleSave(); }
+  }
+  return 'ok';
+}
+
+function showToday() {
+  $('#today').textContent = new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' });
+  if (typeof setUpdated === 'function' && updatedAt) setUpdated(); // 자정이 지나면 '오늘' → '어제'
+}
+showToday();
+setInterval(showToday, 60000);
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (!$('#app').hidden && (colCount() !== lastCols || document.body.classList.contains('hscroll') !== hScroll())) render();
+  }, 120);
+});
+window.addEventListener('scroll', () => $('#hdr').classList.toggle('scrolled', scrollY > 4), { passive: true });
+
+/* ---------- 보드 클릭 ---------- */
+$('main').addEventListener('click', (e) => {
+  if (e.target.closest('.chip .acts')) return; // 보관함 칩의 분류·삭제 버튼은 따로
+  // 길게 눌러 메뉴를 띄운 직후 따라오는 클릭은 링크를 열지 않게 막는다
+  if (Date.now() - lpFired < 800 && e.target.closest('a.link')) { e.preventDefault(); return; }
+  const cp = e.target.closest('.copy');
+  if (cp && !editing) {
+    // 링크는 열지 않고 주소만 복사
+    e.preventDefault();
+    e.stopPropagation();
+    const f = findLink(cp.closest('a.link').dataset.id);
+    if (f) copyText(f.link.url).then((ok) => {
+      if (!ok) return toast('복사하지 못했어요.');
+      cp.classList.add('done');
+      cp.firstChild.innerHTML = '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
+      toast('주소를 복사했어요.');
+      setTimeout(() => { cp.classList.remove('done'); cp.firstChild.innerHTML = '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>'; }, 1200);
+    });
+    return;
+  }
+  const a = e.target.closest('a.link');
+  if (a) {
+    if (editing) {
+      e.preventDefault();
+      // 체크박스를 눌렀거나, 이미 고른 게 있거나, Ctrl/Shift 클릭이면 선택. 아니면 고치기 창
+      if (e.target.closest('.sel-box') || selected.size || e.ctrlKey || e.metaKey || e.shiftKey) return toggleSel(a.dataset.id, e.shiftKey);
+      openLinkDlg(a.dataset.id);
+    } else bump(a.dataset.id);
+    return;
+  }
+  const all = e.target.closest('.sel-all');
+  if (all) return selectAllIn(all.closest('.card').dataset.cat);
+  const head = e.target.closest('.card-head');
+  if (head) {
+    const cat = catOf(head.parentElement.dataset.cat);
+    if (editing) return openCatDlg(cat.id);
+    cat.collapsed = !cat.collapsed;
+    head.parentElement.classList.toggle('collapsed', cat.collapsed);
+    scheduleSave();
+  }
+});
+/* ---------- 휴대폰: 링크를 길게 누르면 메뉴 (복사·공유·새 탭·고치기) ---------- */
+let sheetId = null, lpTimer = null, lpAt = null, lpFired = 0;
+function openSheet(id) {
+  const f = findLink(id);
+  if (!f || openDlg) return;
+  sheetId = id;
+  $('#shTitle').textContent = f.link.title;
+  $('#shUrl').textContent = f.link.url;
+  $('#shFav').textContent = '';
+  $('#shFav').append(favicon(f.link));
+  $('#shShare').hidden = !navigator.share;
+  showDlg('#linkSheet', '#linkSheet [data-act="copy"]');
+  if (navigator.vibrate) navigator.vibrate(10);
+}
+$('#linkSheet').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  const f = findLink(sheetId);
+  hideDlg();
+  if (!f) return;
+  const act = b.dataset.act;
+  if (act === 'copy') toast((await copyText(f.link.url)) ? '주소를 복사했어요.' : '복사하지 못했어요.');
+  else if (act === 'share') navigator.share({ title: f.link.title, url: f.link.url }).catch(() => {});
+  else if (act === 'open') { bump(f.link.id); window.open(safeUrl(f.link.url), '_blank', 'noopener,noreferrer'); }
+  else if (act === 'edit') openLinkDlg(f.link.id);
+});
+const isTouch = () => window.matchMedia('(hover: none)').matches;
+$('main').addEventListener('touchstart', (e) => {
+  const a = e.target.closest('a.link');
+  if (!a || editing || e.touches.length > 1) return;
+  lpAt = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  clearTimeout(lpTimer);
+  lpTimer = setTimeout(() => { lpTimer = null; lpFired = Date.now(); openSheet(a.dataset.id); }, 500);
+}, { passive: true });
+$('main').addEventListener('touchmove', (e) => {
+  if (!lpTimer || !lpAt) return;
+  const t = e.touches[0];
+  if (Math.abs(t.clientX - lpAt.x) > 10 || Math.abs(t.clientY - lpAt.y) > 10) { clearTimeout(lpTimer); lpTimer = null; } // 스크롤이면 취소
+}, { passive: true });
+['touchend', 'touchcancel'].forEach((ev) => $('main').addEventListener(ev, () => { clearTimeout(lpTimer); lpTimer = null; }, { passive: true }));
+// 안드로이드는 길게 누르면 contextmenu 가 온다 → 기본 메뉴 대신 위 메뉴
+$('main').addEventListener('contextmenu', (e) => {
+  const a = e.target.closest('a.link');
+  if (!a || editing || !isTouch()) return;
+  e.preventDefault();
+  if (Date.now() - lpFired > 800) { lpFired = Date.now(); openSheet(a.dataset.id); }
+});
+
+// 클립보드에 글자 넣기 (https·localhost 가 아니면 옛 방식으로)
+async function copyText(s) {
+  // 클립보드 허락을 기다리며 끝나지 않을 때가 있어 1초까지만 기다리고 옛 방식으로 넘어간다
+  try {
+    await Promise.race([navigator.clipboard.writeText(s), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 1000))]);
+    return true;
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = s;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+
+$('main').addEventListener('auxclick', (e) => {
+  if (e.target.closest('.copy')) return e.preventDefault(); // 복사 아이콘을 가운데 클릭해도 링크를 열지 않게
+  const a = e.target.closest('a.link');
+  if (a && e.button === 1 && !editing) bump(a.dataset.id);
+});
+
+/* ---------- 여러 개 선택 (편집 모드) ---------- */
+function toggleSel(id, range) {
+  const a = range && lastSel ? findLink(lastSel) : null;
+  const b = findLink(id);
+  if (a && b && a.cat.id === b.cat.id) {
+    // Shift+클릭: 같은 카테고리 안에서 마지막으로 고른 것부터 여기까지
+    const [i, j] = [a.idx, b.idx].sort((x, y) => x - y);
+    for (let k = i; k <= j; k++) selected.add(a.cat.links[k].id);
+  } else if (selected.has(id)) selected.delete(id);
+  else selected.add(id);
+  lastSel = id;
+  renderSel();
+}
+function selectAllIn(catId) {
+  const c = catOf(catId);
+  if (!c || !c.links.length) return;
+  const allOn = c.links.every((l) => selected.has(l.id));
+  c.links.forEach((l) => (allOn ? selected.delete(l.id) : selected.add(l.id)));
+  renderSel();
+}
+function clearSel() { selected.clear(); lastSel = null; renderSel(); }
+// 화면 전체를 다시 그리지 않고 선택 표시만 바꾼다
+function renderSel() {
+  for (const id of [...selected]) if (!findLink(id)) selected.delete(id);
+  if (!editing) selected.clear();
+  document.querySelectorAll('a.link[data-id]').forEach((a) => a.classList.toggle('selected', selected.has(a.dataset.id)));
+  document.body.classList.toggle('has-sel', selected.size > 0);
+  document.querySelectorAll('.card[data-cat]').forEach((card) => {
+    const b = card.querySelector('.sel-all');
+    const c = catOf(card.dataset.cat);
+    if (b && c) b.textContent = c.links.length && c.links.every((l) => selected.has(l.id)) ? '전체 해제' : '전체 선택';
+  });
+  const bar = $('#selbar');
+  bar.hidden = selected.size === 0 || !$('#trash').hidden;
+  if (bar.hidden) return;
+  $('#selN').textContent = `${selected.size}개 선택`;
+  const sel = $('#selMove');
+  sel.length = 1;
+  sel.add(new Option('📥 임시 보관함', TRAY));
+  for (const c of data.categories) sel.add(new Option(c.name, c.id));
+  sel.value = '';
+}
+// 고른 링크들 (화면 순서대로)
+function selectedLinks() {
+  const out = [];
+  for (const c of allCats()) for (const l of c.links) if (selected.has(l.id)) out.push(l);
+  return out;
+}
+function removeIds(ids) {
+  for (const c of allCats()) {
+    const keep = c.links.filter((l) => !ids.has(l.id));
+    c.links.splice(0, c.links.length, ...keep);
+  }
+}
+function deleteSelected() {
+  const n = selected.size;
+  if (!n) return;
+  const ids = new Set(selected);
+  clearSel();
+  commit(() => removeIds(ids), `링크 ${n}개를 삭제했어요.`);
+}
+// 고른 링크들을 카테고리로 옮긴다. refId 가 있으면 그 링크 앞/뒤, 없으면 끝(보관함은 맨 위)
+function moveSelected(toCat, refId, after) {
+  const moving = selectedLinks();
+  if (!moving.length || !catOf(toCat)) return;
+  const ids = new Set(selected);
+  clearSel();
+  const stamp = new Date().toISOString().slice(0, 16);
+  commit(() => {
+    removeIds(ids);
+    const dst = catOf(toCat);
+    for (const l of moving) { if (toCat === TRAY) l.added = stamp; else delete l.added; }
+    let at = toCat === TRAY ? 0 : dst.links.length;
+    if (refId) { const i = dst.links.findIndex((l) => l.id === refId); if (i >= 0) at = i + (after ? 1 : 0); }
+    dst.links.splice(at, 0, ...moving);
+  }, `링크 ${moving.length}개 → ${catOf(toCat).name}`);
+}
+$('#selDel').onclick = deleteSelected;
+$('#selClear').onclick = clearSel;
+$('#selMove').onchange = (e) => { if (e.target.value) moveSelected(e.target.value); };
+
+/* ---------- 끌어서 옮기기 (편집 모드) ---------- */
+let drag = null;
+function clearDrop() {
+  document.querySelectorAll('.drop-before,.drop-after,.drop-into,.drop-col,.dragging').forEach((el) => el.classList.remove('drop-before', 'drop-after', 'drop-into', 'drop-col', 'dragging'));
+}
+$('main').addEventListener('dragstart', (e) => {
+  const a = e.target.closest && e.target.closest('a.link');
+  const head = e.target.closest && e.target.closest('.card-head');
+  const fromTray = !!(a && a.closest('#tray'));
+  // 편집 모드가 아니어도 보관함 링크는 끌어서 분류할 수 있다
+  if (!editing && !fromTray) return e.preventDefault();
+  if (a) {
+    // 고른 링크 중 하나를 끌면 고른 것 전부(bulk)를 옮기거나 지운다
+    drag = { type: 'link', id: a.dataset.id, el: fromTray ? a.parentElement : a, bulk: editing && selected.has(a.dataset.id) && selected.size > 1 };
+  } else if (head) { drag = { type: 'cat', id: head.parentElement.dataset.cat, el: head.parentElement }; }
+  else return;
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', drag.id);
+  // dragstart 안에서 화면을 바꾸면 끌기가 취소될 수 있어 다음 프레임에
+  setTimeout(() => {
+    if (!drag) return;
+    drag.el.classList.add('dragging');
+    if (drag.bulk) document.querySelectorAll('a.link.selected').forEach((x) => x.classList.add('dragging'));
+    showTrash(drag);
+  }, 0);
+});
+function dropTarget(e) {
+  if (!drag) return null;
+  const y = e.clientY;
+  if (drag.type === 'link') {
+    const a = e.target.closest('a.link');
+    if (a && a.dataset.id !== drag.id) {
+      const r = a.getBoundingClientRect();
+      return { kind: 'link', el: a, id: a.dataset.id, after: y > r.top + r.height / 2 };
+    }
+    const card = e.target.closest('.card');
+    if (card) return { kind: 'card', el: card, cat: card.dataset.cat };
+    return null;
+  }
+  const card = e.target.closest('.card');
+  if (card && card.dataset.cat === TRAY) return null;
+  if (card && card.dataset.cat !== drag.id) {
+    const r = card.getBoundingClientRect();
+    return { kind: 'cat', el: card, cat: card.dataset.cat, after: y > r.top + r.height / 2 };
+  }
+  let col = e.target.closest('.col');
+  // 열 사이 빈틈이나 열 아래에 놓아도 가로 위치로 가장 가까운 열을 고른다
+  if (!col && !card && e.target.closest('#board')) {
+    let best = Infinity;
+    document.querySelectorAll('#board .col').forEach((c) => {
+      const r = c.getBoundingClientRect();
+      const d = e.clientX < r.left ? r.left - e.clientX : e.clientX > r.right ? e.clientX - r.right : 0;
+      if (d < best) { best = d; col = c; }
+    });
+  }
+  if (col && !card) return { kind: 'col', el: col, col: +col.dataset.col };
+  return null;
+}
+$('main').addEventListener('dragover', (e) => {
+  const t = dropTarget(e);
+  if (!t) return;
+  e.preventDefault();
+  clearDrop();
+  drag.el.classList.add('dragging');
+  if (t.kind === 'card') t.el.classList.add('drop-into');
+  else if (t.kind === 'col') t.el.classList.add('drop-col');
+  else t.el.classList.add(t.after ? 'drop-after' : 'drop-before');
+});
+$('main').addEventListener('drop', (e) => {
+  const t = dropTarget(e);
+  const d = drag;
+  clearDrop();
+  drag = null;
+  // 놓은 뒤 화면을 다시 그리면 끈 요소가 사라져 dragend 가 main 까지 오지 않는다 → 여기서 휴지통을 닫는다
+  hideTrash();
+  if (!t || !d) return;
+  e.preventDefault();
+  if (d.bulk) {
+    if (t.kind === 'card') return moveSelected(t.cat);
+    if (t.kind === 'link') { const dst = findLink(t.id); if (dst) moveSelected(dst.cat.id, t.id, t.after); }
+    return;
+  }
+  commit((D) => {
+    if (d.type === 'link') {
+      const src = findLink(d.id);
+      src.cat.links.splice(src.idx, 1);
+      if (src.cat.id === TRAY) delete src.link.added;
+      if (t.kind === 'card') {
+        if (src.cat.id === TRAY && t.cat !== TRAY) toast(`'${src.link.title}' → ${catOf(t.cat).name}`);
+        if (t.cat === TRAY) { src.link.added = new Date().toISOString().slice(0, 16); return D.tray.unshift(src.link); }
+        return catOf(t.cat).links.push(src.link);
+      }
+      const dst = findLink(t.id);
+      dst.cat.links.splice(dst.idx + (t.after ? 1 : 0), 0, src.link);
+    } else {
+      const i = D.categories.findIndex((c) => c.id === d.id);
+      const [c] = D.categories.splice(i, 1);
+      if (t.kind === 'col') {
+        if (lastCols >= D.columns) c.col = t.col;
+        D.categories.push(c);
+        return;
+      }
+      const j = D.categories.findIndex((x) => x.id === t.cat);
+      c.col = D.categories[j].col;
+      D.categories.splice(j + (t.after ? 1 : 0), 0, c);
+    }
+  });
+});
+$('main').addEventListener('dragend', () => { clearDrop(); drag = null; hideTrash(); });
+// 화면 밖에 놓거나 Esc로 취소해도 휴지통이 남지 않게
+document.addEventListener('dragend', () => { if (!$('#trash').hidden) { clearDrop(); drag = null; hideTrash(); } });
+
+/* ---------- 끌어서 삭제 (화면 아래 휴지통) ---------- */
+function showTrash(d) {
+  const c = d.type === 'cat' ? catOf(d.id) : null;
+  $('#trashText').textContent = d.bulk ? `여기에 놓으면 고른 링크 ${selected.size}개 삭제`
+    : c && c.links.length ? `여기에 놓으면 '${c.name}' 카테고리와 링크 ${c.links.length}개 삭제` : '여기에 놓으면 삭제';
+  $('#trash').hidden = false;
+  $('#selbar').hidden = true; // 같은 자리라 끄는 동안은 선택 줄을 숨긴다
+}
+function hideTrash() {
+  $('#trash').hidden = true;
+  $('#trash').classList.remove('hot');
+  renderSel();
+}
+$('#trash').addEventListener('dragover', (e) => {
+  if (!drag) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  $('#trash').classList.add('hot');
+});
+$('#trash').addEventListener('dragleave', () => $('#trash').classList.remove('hot'));
+$('#trash').addEventListener('drop', (e) => {
+  e.preventDefault();
+  const d = drag;
+  clearDrop();
+  drag = null;
+  hideTrash();
+  if (!d) return;
+  if (d.bulk) return deleteSelected();
+  if (d.type === 'link') {
+    const f = findLink(d.id);
+    if (f) commit(() => f.cat.links.splice(f.idx, 1), `'${f.link.title}' 삭제했어요.`);
+  } else {
+    const c = catOf(d.id);
+    if (c) commit((D) => D.categories.splice(D.categories.indexOf(c), 1),
+      c.links.length ? `'${c.name}' 카테고리와 링크 ${c.links.length}개를 삭제했어요.` : `'${c.name}' 카테고리를 삭제했어요.`);
+  }
+});
+
+/* ---------- 링크 대화상자 ---------- */
+let editLinkId = null, titleTouched = false, titleReq = 0;
+function openLinkDlg(linkId, catId, url = '', sorting = false) {
+  editLinkId = linkId;
+  const f = linkId ? findLink(linkId) : null;
+  $('#linkDlgTitle').textContent = sorting ? '카테고리로 분류' : f ? '링크 고치기' : '링크 추가';
+  $('#fUrl').value = f ? f.link.url : url;
+  $('#fTitle').value = f ? f.link.title : '';
+  titleTouched = !!f;
+  const sel = $('#fCat');
+  sel.textContent = '';
+  sel.add(new Option('📥 임시 보관함', TRAY));
+  for (const c of data.categories) sel.add(new Option(c.name, c.id));
+  sel.value = f ? f.cat.id : catId || TRAY;
+  if (sorting) sel.selectedIndex = Math.min(1, sel.options.length - 1);
+  $('#linkDel').hidden = !f;
+  checkDupHint();
+  showDlg('#linkDlg', sorting ? '#fCat' : f ? '#fTitle' : url ? '#fTitle' : '#fUrl');
+  if (url) fetchTitle();
+}
+function normUrl(u) {
+  u = u.trim();
+  if (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u;
+  return u;
+}
+async function fetchTitle() {
+  const url = normUrl($('#fUrl').value);
+  if (titleTouched || !/^https?:\/\/[^/]+\.[^/]+/i.test(url)) return;
+  const my = ++titleReq;
+  $('#fTitle').placeholder = '제목 가져오는 중…';
+  const r = await api('title', undefined, '&url=' + encodeURIComponent(url)).catch(() => ({}));
+  if (my !== titleReq) return;
+  $('#fTitle').placeholder = '비워 두면 주소를 이름으로 써요';
+  if (!titleTouched && r.title) $('#fTitle').value = r.title;
+}
+let urlTimer;
+// 주소를 입력하는 동안 이미 있는 링크인지 바로 알려 준다
+function checkDupHint() {
+  const url = normUrl($('#fUrl').value);
+  const f = url ? findByUrl(url, editLinkId) : null;
+  const h = $('#dupHint');
+  h.hidden = !f;
+  if (f) h.textContent = isInbox(f.cat) && !editLinkId
+    ? `이미 '${f.cat.name}'에 있어요 — 저장하면 맨 위로 올려요.`
+    : `이미 '${f.cat.name}'에 있어요${editLinkId ? '' : ' — 저장하면 그 위치를 보여 줘요'}.`;
+}
+$('#fUrl').addEventListener('input', () => { checkDupHint(); clearTimeout(urlTimer); urlTimer = setTimeout(fetchTitle, 500); });
+$('#fTitle').addEventListener('input', () => { titleTouched = $('#fTitle').value !== ''; });
+$('#linkForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const url = normUrl($('#fUrl').value);
+  if (!url) return;
+  const title = $('#fTitle').value.trim() || hostOf(url) || url;
+  let catId = $('#fCat').value;
+  hideDlg();
+  // 새로 추가하는데 이미 있는 주소면 넣지 않고 그 자리를 보여 준다 (인박스면 맨 위로)
+  if (!editLinkId) {
+    const ex = findByUrl(url);
+    if (ex) return handleExisting(ex);
+  }
+  const stamp = new Date().toISOString().slice(0, 16);
+  const moved = editLinkId && findLink(editLinkId).cat.id !== catId;
+  commit((D) => {
+    if (editLinkId) {
+      const f = findLink(editLinkId);
+      f.link.url = url; f.link.title = title;
+      if (f.cat.id !== catId) {
+        f.cat.links.splice(f.idx, 1);
+        if (catId === TRAY) { f.link.added = stamp; D.tray.unshift(f.link); }
+        else { delete f.link.added; catOf(catId).links.push(f.link); }
+      }
+    } else if (catId === TRAY) {
+      D.tray.unshift({ id: uid(), title, url, added: stamp });
+    } else {
+      catOf(catId).links.push({ id: uid(), title, url });
+    }
+  });
+  if (!editLinkId) toast(`'${title}' → ${catOf(catId).name}`);
+  else if (moved) toast(`'${title}' → ${catOf(catId).name}`);
+});
+$('#linkDel').addEventListener('click', () => {
+  const f = findLink(editLinkId);
+  hideDlg();
+  commit(() => f.cat.links.splice(f.idx, 1), `'${f.link.title}' 삭제했어요.`);
+});
+
+/* ---------- 카테고리 대화상자 ---------- */
+let editCatId = null, newCatCol = 0;
+function openCatDlg(catId, col = 0) {
+  editCatId = catId;
+  newCatCol = col;
+  const c = catId ? catOf(catId) : null;
+  $('#catDlgTitle').textContent = c ? '카테고리 고치기' : '카테고리 추가';
+  $('#fCatName').value = c ? c.name : '';
+  $('#catDel').hidden = !c;
+  $('#catHint').textContent = c && c.links.length ? `삭제하면 안에 있는 링크 ${c.links.length}개도 함께 지워져요. (바로 되돌릴 수 있어요)` : '';
+  showDlg('#catDlg', '#fCatName');
+}
+$('#catForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#fCatName').value.trim();
+  if (!name) return;
+  hideDlg();
+  commit((D) => {
+    if (editCatId) catOf(editCatId).name = name;
+    else D.categories.push({ id: uid(), name, col: newCatCol, collapsed: false, links: [] });
+  });
+});
+$('#catDel').addEventListener('click', () => {
+  const c = catOf(editCatId);
+  hideDlg();
+  commit((D) => D.categories.splice(D.categories.indexOf(catOf(c.id)), 1), `'${c.name}' 카테고리를 삭제했어요.`);
+});
+
+let openDlg = null;
+function showDlg(sel, focus) {
+  openDlg = $(sel);
+  openDlg.hidden = false;
+  setTimeout(() => { const f = $(focus); f.focus(); f.select && f.select(); }, 30);
+}
+function hideDlg() { if (openDlg) openDlg.hidden = true; openDlg = null; }
+document.querySelectorAll('.overlay').forEach((o) => o.addEventListener('mousedown', (e) => { if (e.target === o) hideDlg(); }));
+document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', hideDlg));
+
+/* ---------- 검색 ---------- */
+const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+function chosung(s) {
+  let out = '';
+  for (const ch of s) {
+    const c = ch.charCodeAt(0) - 0xac00;
+    out += c >= 0 && c < 11172 ? CHO[Math.floor(c / 588)] : ch;
+  }
+  return out;
+}
+const isChoQuery = (q) => /^[ㄱ-ㅎ\s]+$/.test(q);
+
+/* ---------- 클릭 기록 (서버에 저장 → 기기끼리 합쳐짐) ---------- */
+let stats = null;
+async function loadStats() {
+  const r = await api('stats').catch(() => null);
+  if (r && r.ok) stats = r;
+  return stats;
+}
+const hitCount = (id) => (stats && stats.links && stats.links[id] ? stats.links[id].n : 0);
+function bump(id) {
+  const f = findLink(id);
+  if (!f) return;
+  if (stats) {
+    if (!stats.links || Array.isArray(stats.links)) stats.links = {};
+    const l = stats.links[id] || (stats.links[id] = { n: 0 });
+    l.n++;
+  }
+  refreshIcon(f.link.url);
+  // 링크가 새 탭으로 열려도 요청이 끝까지 가도록 keepalive
+  fetch(`${API}?a=hit`, {
+    method: 'POST', credentials: 'same-origin', keepalive: true,
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'links' },
+    body: JSON.stringify({ id, url: f.link.url, title: f.link.title, cat: f.cat.name }),
+  }).catch(() => {});
+}
+
+let hits = [], sel = 0;
+function search(qRaw) {
+  const q = qRaw.trim().toLowerCase();
+  if (!q) return [];
+  const words = q.split(/\s+/);
+  const cho = isChoQuery(q);
+  const out = [];
+  for (const c of allCats()) {
+    for (const l of c.links) {
+      const t = l.title.toLowerCase();
+      const hay = `${t} ${l.url.toLowerCase()} ${c.name.toLowerCase()}`;
+      let score = 0;
+      if (cho) {
+        const ct = chosung(l.title).replace(/\s/g, '');
+        const qq = q.replace(/\s/g, '');
+        if (ct.startsWith(qq)) score = 80; else if (ct.includes(qq)) score = 50;
+      }
+      if (!score && words.every((w) => hay.includes(w))) {
+        score = t.startsWith(q) ? 100 : t.includes(q) ? 70 : words.every((w) => t.includes(w)) ? 60 : 30;
+      }
+      if (score) out.push({ l, c, score: score + Math.min(20, hitCount(l.id) * 2) });
+    }
+  }
+  return out.sort((a, b) => b.score - a.score).slice(0, 40);
+}
+
+function highlight(el, text, q) {
+  const t = text.toLowerCase();
+  const w = q.trim().toLowerCase();
+  const i = w && !isChoQuery(w) ? t.indexOf(w) : -1;
+  if (i < 0) { el.append(text); return; }
+  const m = document.createElement('mark');
+  m.textContent = text.slice(i, i + w.length);
+  el.append(text.slice(0, i), m, text.slice(i + w.length));
+}
+
+function showResults() {
+  const q = $('#q').value;
+  const box = $('#results');
+  hits = search(q);
+  sel = 0;
+  box.textContent = '';
+  if (!q.trim()) { box.hidden = true; return; }
+  if (!hits.length) {
+    // 맞는 링크가 없으면 네이버 검색으로 넘긴다 (Enter 또는 이 줄 누르기)
+    const d = document.createElement('a');
+    d.className = 'empty';
+    d.href = webSearchUrl(q.trim());
+    d.target = linkTarget();
+    d.rel = 'noopener noreferrer';
+    d.textContent = `'${q.trim()}' 링크가 없어요. Enter를 누르면 네이버에서 검색해요.`;
+    d.addEventListener('click', () => closeSearch());
+    box.append(d);
+  }
+  hits.forEach((h, i) => {
+    const a = document.createElement('a');
+    a.className = 'result' + (i === 0 ? ' sel' : '');
+    a.href = safeUrl(h.l.url);
+    a.target = linkTarget();
+    a.rel = 'noopener noreferrer';
+    a.dataset.i = i;
+    const t = document.createElement('span');
+    t.className = 't';
+    const tt = document.createElement('span');
+    tt.className = 'tt';
+    highlight(tt, h.l.title, q);
+    const meta = document.createElement('span');
+    meta.className = 'meta';
+    const cat = document.createElement('b');
+    cat.textContent = h.c.name;
+    meta.append(cat, ` · ${hostOf(h.l.url)}`);
+    t.append(tt, meta);
+    a.title = `${h.l.title}\n${h.l.url}`;
+    a.append(favicon(h.l), t);
+    a.addEventListener('mousemove', () => select(i));
+    a.addEventListener('click', () => { bump(h.l.id); closeSearch(); });
+    box.append(a);
+  });
+  box.hidden = false;
+}
+function select(i) {
+  const items = $('#results').querySelectorAll('.result');
+  if (!items.length) return;
+  sel = (i + items.length) % items.length;
+  items.forEach((el, k) => el.classList.toggle('sel', k === sel));
+  items[sel].scrollIntoView({ block: 'nearest' });
+}
+// 링크 열기 방식: 'new' = 새 탭(기본), 'same' = 이 탭에서 이동. 기기마다 따로 기억(lb-open)
+const openMode = () => (pref('lb-open') === 'same' ? 'same' : 'new');
+const linkTarget = () => (openMode() === 'same' ? '_self' : '_blank');
+const webSearchUrl = q => 'https://search.naver.com/search.naver?query=' + encodeURIComponent(q);
+function go(url, newTab) {
+  if (newTab) window.open(url, '_blank', 'noopener,noreferrer');
+  else location.href = url;
+}
+// Enter = 설정대로, Shift+Enter = 반대로
+function openSel(invert = false) {
+  const q = $('#q').value.trim();
+  if (!q) return;
+  const newTab = (openMode() === 'new') !== invert;
+  if (!hits.length) {
+    go(webSearchUrl(q), newTab);
+  } else {
+    const h = hits[sel];
+    bump(h.l.id);
+    go(safeUrl(h.l.url), newTab);
+  }
+  closeSearch();
+}
+// 글꼴 선택 (FONTS·applyFont 는 head 에 있다)
+(() => {
+  const sel = $('#fontSel');
+  for (const [k, f] of Object.entries(FONTS)) sel.add(new Option(f.name, k));
+  // pref()/setPref() 는 아래 테마 구역에서 정의되므로 여기서는 localStorage 를 직접 쓴다
+  let cur = '';
+  try { cur = localStorage.getItem('lb-font') || ''; } catch (e) {}
+  sel.value = FONTS[cur] ? cur : 'pretendard';
+  sel.addEventListener('click', (e) => e.stopPropagation());
+  sel.addEventListener('change', () => {
+    try { sel.value === 'pretendard' ? localStorage.removeItem('lb-font') : localStorage.setItem('lb-font', sel.value); } catch (e) {}
+    applyFont(sel.value);
+  });
+})();
+function renderMView() {
+  $('#mView').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === mobileView()));
+}
+$('#mView').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-v]');
+  if (!b) return;
+  e.stopPropagation();
+  try { b.dataset.v === 'list' ? localStorage.setItem('lb-mview', 'list') : localStorage.removeItem('lb-mview'); } catch (err) {}
+  renderMView();
+  render();
+});
+function renderPrefSegs() {
+  let w = '400';
+  try { w = localStorage.getItem('lb-weight') || '400'; } catch (e) {}
+  $('#weightSel').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === w));
+}
+$('#weightSel').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-v]');
+  if (!b) return;
+  e.stopPropagation();
+  try { b.dataset.v === '400' ? localStorage.removeItem('lb-weight') : localStorage.setItem('lb-weight', b.dataset.v); } catch (err) {}
+  applyWeight(b.dataset.v);
+  renderPrefSegs();
+});
+function renderOpenMode() {
+  $('#openMode').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === openMode()));
+}
+$('#openMode').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-v]');
+  if (!b) return;
+  e.stopPropagation();
+  setPref('lb-open', b.dataset.v === 'same' ? 'same' : null);
+  renderOpenMode();
+  render();
+});
+function closeSearch() {
+  $('#q').value = '';
+  $('#results').hidden = true;
+  $('#q').blur();
+}
+let enterAfterCompose = false;
+$('#q').addEventListener('input', showResults);
+$('#q').addEventListener('compositionend', () => {
+  if (enterAfterCompose) { enterAfterCompose = false; setTimeout(() => { showResults(); openSel(); }, 0); }
+});
+$('#q').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); select(sel + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); select(sel - 1); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeSearch(); }
+  else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (e.isComposing) { enterAfterCompose = true; return; }
+    openSel(e.shiftKey);
+  }
+});
+$('#q').addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== $('#q')) $('#results').hidden = true; }, 150));
+$('#q').addEventListener('focus', () => { if ($('#q').value.trim()) showResults(); });
+
+/* ---------- 단축키 ---------- */
+document.addEventListener('keydown', (e) => {
+  if ($('#app').hidden) return;
+  if (openDlg) { if (e.key === 'Escape') hideDlg(); return; }
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Escape') {
+    if (selected.size) { clearSel(); return; } // 고른 게 있으면 먼저 선택만 해제
+    if (editing) toggleEdit(false);
+    $('#menu').hidden = true;
+    return;
+  }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && editing && selected.size) { e.preventDefault(); deleteSelected(); return; }
+  if (e.key === '/') { e.preventDefault(); $('#q').focus(); return; }
+  if ((e.key === 'e' || e.key === 'E' || e.key === 'ㄷ') && !e.repeat) { e.preventDefault(); toggleEdit(); return; }
+  if ((e.key === 't' || e.key === 'T' || e.key === 'ㅅ') && !e.repeat) { e.preventDefault(); toggleTray(); return; }
+  if (e.key.length === 1 && e.key !== ' ') $('#q').focus(); // 아무 글자나 치면 검색 시작
+});
+// 화면에서 주소를 붙여넣으면 창 없이 바로 임시 보관함에
+document.addEventListener('paste', (e) => {
+  if ($('#app').hidden || openDlg) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  const t = (e.clipboardData.getData('text') || '').trim();
+  if (/^https?:\/\/\S+$/i.test(t)) { e.preventDefault(); quickSave(t); }
+});
+
+/* ---------- 상단 버튼 ---------- */
+function toggleEdit(on = !editing) { editing = on; if (!on) { selected.clear(); lastSel = null; } render(); }
+$('#editBtn').onclick = () => toggleEdit();
+// 모바일 메뉴 안의 편집·통계·테마 (상단 버튼을 줄인 대신)
+$('#mEdit').onclick = () => { $('#menu').hidden = true; toggleEdit(); };
+$('#mStats').onclick = () => { $('#menu').hidden = true; openStats(); };
+$('#mTheme').onclick = (e) => { e.stopPropagation(); $('#themeBtn').click(); };
+$('#doneBtn').onclick = () => toggleEdit(false);
+$('#addBtn').onclick = () => openLinkDlg(null, null);
+$('#menuBtn').onclick = (e) => { e.stopPropagation(); renderOpenMode(); renderMView(); renderPrefSegs(); $('#menu').hidden = !$('#menu').hidden; };
+document.addEventListener('click', (e) => { if (!e.target.closest('#menu') && !e.target.closest('#menuBtn')) $('#menu').hidden = true; });
+$('#colMinus').onclick = () => setColumns(data.columns - 1);
+$('#colPlus').onclick = () => setColumns(data.columns + 1);
+function setColumns(n) {
+  n = Math.max(1, Math.min(10, n));
+  if (n === data.columns) return;
+  commit((D) => { D.columns = n; D.categories.forEach((c) => { if (c.col >= n) c.col = n - 1; }); });
+}
+$('#expandAll').onclick = () => { commit((D) => D.categories.forEach((c) => (c.collapsed = false))); $('#menu').hidden = true; };
+
+// 테마·강조 색은 기기마다 따로 기억한다 (회사 PC는 밝게, 집은 어둡게 등)
+const THEMES = [
+  [null, '시스템', '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],
+  ['light', '밝게', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],
+  ['dark', '어둡게', '<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>'],
+];
+const ACCENTS = [['#3355d1', '#8aa0ff'], ['#1f8a5b', '#5cc995'], ['#7048d6', '#ad94ff'], ['#d0621a', '#ff9d5c'], ['#c93d7f', '#ff86bd'], ['#55585f', '#a9acb3']];
+const pref = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const setPref = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+function isDark() {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function applyTheme() {
+  const t = pref('lb-theme');
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  const th = THEMES.find((x) => x[0] === t) || THEMES[0];
+  $('#themeIcon').innerHTML = th[2];
+  $('#themeBtn').title = `테마: ${th[1]} (누르면 바뀜)`;
+  const ai = Math.min(ACCENTS.length - 1, +pref('lb-accent') || 0);
+  const col = ACCENTS[ai][isDark() ? 1 : 0];
+  const st = document.documentElement.style;
+  st.setProperty('--accent', col);
+  st.setProperty('--accent-soft', col + (isDark() ? '24' : '1a'));
+  $('#swatches').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === ai));
+}
+ACCENTS.forEach((a, i) => {
+  const b = document.createElement('button');
+  b.style.setProperty('--sw', a[0]);
+  b.title = '강조 색 바꾸기';
+  b.onclick = () => { setPref('lb-accent', i ? String(i) : null); applyTheme(); };
+  $('#swatches').append(b);
+});
+$('#themeBtn').onclick = () => {
+  const cur = pref('lb-theme');
+  setPref('lb-theme', THEMES[(THEMES.findIndex((x) => x[0] === cur) + 1) % THEMES.length][0]);
+  applyTheme();
+};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+applyTheme();
+
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const today = () => new Date().toISOString().slice(0, 10);
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+$('#exportJson').onclick = () => { download(`links-${today()}.json`, JSON.stringify(data, null, 1), 'application/json'); $('#menu').hidden = true; };
+$('#exportHtml').onclick = () => {
+  let h = '<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n<DT><H3>Links</H3>\n<DL><p>\n';
+  for (const c of allCats()) {
+    if (c.id === TRAY && !c.links.length) continue;
+    h += `<DT><H3>${esc(c.name)}</H3>\n<DL><p>\n`;
+    for (const l of c.links) h += `<DT><A HREF="${esc(l.url)}">${esc(l.title)}</A>\n`;
+    h += '</DL><p>\n';
+  }
+  h += '</DL><p>\n</DL><p>\n';
+  download(`links-bookmarks-${today()}.html`, h, 'text/html');
+  $('#menu').hidden = true;
+};
+$('#importJson').onchange = async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  $('#menu').hidden = true;
+  if (!file) return;
+  try {
+    const raw = JSON.parse(await file.text());
+    const d = normalize(raw);
+    if (!d.categories.length) throw new Error('empty');
+    const n = d.categories.reduce((s, c) => s + c.links.length, 0);
+    commit((D) => { D.columns = d.columns; D.categories = d.categories; if (raw.title) D.title = d.title; }, `백업에서 카테고리 ${d.categories.length}개, 링크 ${n}개를 불러왔어요.`);
+  } catch (err) {
+    toast('이 파일은 읽을 수 없어요.');
+  }
+};
+
+// 크롬·엣지·사파리·Papaly 등이 내보내는 북마크 HTML(Netscape 형식): 폴더 하나 = 카테고리 하나
+$('#importHtml').onchange = async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  $('#menu').hidden = true;
+  if (!file) return;
+  const doc = new DOMParser().parseFromString(await file.text(), 'text/html');
+  const groups = new Map();
+  for (const a of doc.querySelectorAll('a[href]')) {
+    const url = a.getAttribute('href');
+    if (!/^(https?|ftp|file):/i.test(url)) continue;
+    // 가장 가까운 폴더 이름 (DT > H3 다음 DL 안에 링크가 있다)
+    let name = '가져온 북마크';
+    const dl = a.closest('dl');
+    const h3 = dl && dl.previousElementSibling && dl.previousElementSibling.tagName === 'H3' ? dl.previousElementSibling
+      : dl && dl.parentElement && dl.parentElement.querySelector(':scope > h3');
+    if (h3 && h3.textContent.trim()) name = h3.textContent.trim();
+    if (/^(북마크바|북마크 바|bookmarks bar|bookmarks|favorites bar|즐겨찾기 모음)$/i.test(name)) name = '북마크바';
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push({ id: uid(), title: (a.textContent || '').trim() || hostOf(url) || url, url });
+  }
+  const n = [...groups.values()].reduce((s, l) => s + l.length, 0);
+  if (!n) return toast('이 파일에서 북마크를 찾지 못했어요.');
+  commit((D) => {
+    let i = 0;
+    for (const [name, links] of groups) {
+      const same = D.categories.find((c) => c.name === name);
+      if (same) { const have = new Set(same.links.map((l) => l.url)); same.links.push(...links.filter((l) => !have.has(l.url))); }
+      else D.categories.push({ id: uid(), name, col: i++ % D.columns, collapsed: false, links });
+    }
+  }, `북마크 ${n}개를 폴더 ${groups.size}개로 가져왔어요.`);
+};
+
+/* ---------- 북마클릿 ---------- */
+$('#newsBtn').onclick = openNews;
+$('#ver').onclick = openNews;
+renderNewsDot();
+$('#bmBtn').onclick = () => {
+  $('#menu').hidden = true;
+  const base = location.origin + location.pathname;
+  $('#bmLink').href = "javascript:(function(){window.open('" + base + "?add='+encodeURIComponent(location.href)+'&t='+encodeURIComponent(document.title),'lbadd','width=440,height=300')})()";
+  showDlg('#bmDlg', '#bmLink');
+};
+$('#bmLink').addEventListener('click', (e) => { e.preventDefault(); toast('누르지 말고 북마크바로 끌어다 놓으세요.'); });
+$('#tokenBtn').onclick = async () => {
+  const r = await api('token', { label: '크롬 확장' }).catch(() => ({}));
+  if (!r.token) return toast(r.error || '발급하지 못했어요.');
+  const box = $('#tokenOut');
+  box.value = r.token;
+  box.select();
+  try { await navigator.clipboard.writeText(r.token); toast('연결 코드를 복사했어요. 확장 설정에 붙여넣으세요.'); } catch (e) { toast('코드를 선택해 두었어요. Ctrl+C로 복사하세요.'); }
+};
+
+/* ---------- 통계 ---------- */
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+const pad2 = (n) => String(n).padStart(2, '0');
+const dayKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const hourName = (h) => `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시`;
+function ago(s) {
+  if (!s) return '';
+  const d = (Date.now() - new Date(s).getTime()) / 864e5;
+  if (d < 1 / 24) return '방금';
+  if (d < 1) return Math.floor(d * 24) + '시간 전';
+  if (d < 30) return Math.floor(d) + '일 전';
+  return s.slice(0, 10);
+}
+function dur(sec) {
+  const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+  return h ? `${h}시간 ${m}분` : m ? `${m}분` : `${sec}초`;
+}
+
+// 세로 막대 (한 계열이라 범례 없이 제목이 이름, 값은 마우스를 올리면)
+function vbars(values, tips, labels) {
+  const wrap = el('div');
+  const box = el('div', 'vbars');
+  const max = Math.max(1, ...values);
+  values.forEach((v, i) => {
+    const b = el('div', 'b' + (v ? '' : ' zero'));
+    const bar = el('i');
+    bar.style.height = (v / max) * 100 + '%';
+    b.dataset.tip = tips[i];
+    b.append(bar);
+    box.append(b);
+  });
+  const axis = el('div', 'axis');
+  labels.forEach((t) => axis.append(el('span', '', t)));
+  wrap.append(box, axis);
+  return wrap;
+}
+
+// 가로 막대 줄: [{name, sub, val, label, tip, link}]
+function hrows(items) {
+  const box = el('div', 'rows');
+  const max = Math.max(1, ...items.map((x) => x.val));
+  items.forEach((x, i) => {
+    const r = el('div', 'row' + (x.link ? '' : ' nofav'));
+    r.dataset.tip = x.tip || '';
+    r.append(el('span', 'rk', i + 1));
+    if (x.link) r.append(favicon(x.link));
+    const nm = el('span', 'nm', x.name);
+    if (x.sub) nm.append(el('small', '', x.sub));
+    const bar = el('span', 'bar');
+    bar.style.width = (x.val / max) * 100 + '%';
+    const bw = el('span', 'bw');
+    bw.append(bar);
+    r.append(nm, bw, el('span', 'val', x.label));
+    box.append(r);
+  });
+  return box;
+}
+
+function section(title, sub, content) {
+  const s = el('div', 'sec');
+  const h = el('h4', '', title);
+  if (sub) h.append(el('small', '', sub));
+  s.append(h, content);
+  return s;
+}
+
+async function openStats() {
+  $('#menu').hidden = true;
+  const s = (await loadStats()) || stats;
+  if (!s) return toast('통계를 불러오지 못했어요.');
+  const body = $('#statsBody');
+  body.textContent = '';
+  $('#statsSince').textContent = `${s.since}부터 기록 · 이 보드에서 링크를 연 횟수`;
+  const days = s.days || {};
+  const now = new Date();
+  const last = (n) => Array.from({ length: n }, (_, i) => { const d = new Date(now); d.setDate(d.getDate() - (n - 1 - i)); return d; });
+  const d30 = last(30);
+  const v30 = d30.map((d) => days[dayKey(d)] || 0);
+  const week = v30.slice(-7).reduce((a, b) => a + b, 0);
+  const hours = s.hours || new Array(24).fill(0);
+  const peak = hours.some((v) => v) ? hourName(hours.indexOf(Math.max(...hours))) : '—';
+
+  const tiles = el('div', 'tiles');
+  for (const [k, v, unit] of [['오늘', v30[29], '회'], ['최근 7일', week, '회'], ['전체', s.total || 0, '회'], ['많이 여는 시간', peak, '']]) {
+    const t = el('div', 'tile');
+    const vv = el('div', 'v', v);
+    if (unit) vv.append(el('small', '', unit));
+    t.append(el('div', 'k', k), vv);
+    tiles.append(t);
+  }
+  body.append(tiles);
+
+  if (!s.total) {
+    body.append(el('p', 'empty-note', '아직 기록이 없어요. 이 보드에서 링크를 열면 여기에 쌓여요. (검색 결과·보관함에서 연 것도 포함)'));
+  } else {
+    body.append(section('최근 30일', '', vbars(v30,
+      d30.map((d, i) => `${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]}) · ${v30[i]}회`),
+      d30.map((d, i) => (i % 7 === 2 || i === 29 ? `${d.getMonth() + 1}/${d.getDate()}` : '')))));
+
+    const two = el('div', 'two');
+    two.append(section('시간대', '', vbars(hours, hours.map((v, h) => `${hourName(h)} · ${v}회`), hours.map((_, h) => (h % 6 === 0 ? `${h}시` : '')))));
+    const wd = s.wdays || new Array(7).fill(0);
+    const order = [1, 2, 3, 4, 5, 6, 0];
+    two.append(section('요일', '', vbars(order.map((i) => wd[i]), order.map((i) => `${WD[i]}요일 · ${wd[i]}회`), order.map((i) => WD[i]))));
+    body.append(two);
+
+    // 많이 연 링크·카테고리별: 지금 보드에 있는 링크만 (지운 링크는 뺀다. 위의 날짜·시간대 합계는 실제 연 기록이라 그대로)
+    const live = Object.entries(s.links || {}).map(([id, l]) => [findLink(id), l]).filter(([f]) => f);
+    const top = live.map(([f, l]) => ({ name: f.link.title, sub: f.cat.name, val: l.n, label: `${l.n}회`, tip: `마지막: ${ago(l.last)}`, link: f.link }))
+      .sort((a, b) => b.val - a.val).slice(0, 15);
+    body.append(section('많이 연 링크', 'TOP 15', top.length ? hrows(top) : el('p', 'empty-note', '지금 보드에 있는 링크 중 연 기록이 아직 없어요.')));
+
+    const byCat = new Map();
+    for (const [f, l] of live) byCat.set(f.cat.name, (byCat.get(f.cat.name) || 0) + l.n);
+    const liveTotal = [...byCat.values()].reduce((a, b) => a + b, 0) || 1;
+    const cats = [...byCat].map(([name, n]) => ({ name, val: n, label: `${n}회`, tip: `${Math.round((n / liveTotal) * 100)}%` })).sort((a, b) => b.val - a.val);
+    body.append(section('카테고리별', '', hrows(cats)));
+  }
+
+  const time = Object.entries(s.time || {}).sort((a, b) => b[1] - a[1]).slice(0, 15);
+  if (time.length) {
+    const tot = Object.values(s.time).reduce((a, b) => a + b, 0);
+    body.append(section('사이트별 머문 시간', `크롬 확장 기록 · 전체 ${dur(tot)}`, hrows(time.map(([host, sec]) => ({ name: host, val: sec, label: dur(sec), tip: `${Math.round((sec / tot) * 100)}%` })))));
+  } else {
+    body.append(section('사이트별 머문 시간', '', el('p', 'empty-note', '크롬 확장 프로그램을 설치하면, 탭을 실제로 보고 있던 시간이 사이트별로 기록돼요.')));
+  }
+
+  // 한 번도 안 연 링크 = 정리 후보
+  const unused = data.categories.flatMap((c) => c.links.filter((l) => !hitCount(l.id)).map((l) => [l, c]));
+  if (unused.length) {
+    const det = el('details', 'unused sec');
+    const sum = el('summary', '', '한 번도 안 연 링크');
+    sum.append(el('small', '', `${unused.length}개 · ${s.since} 이후 · 정리할 때 참고`));
+    const ul = el('ul');
+    for (const [l, c] of unused) { const li = el('li', '', l.title); li.title = `${c.name} · ${l.url}`; ul.append(li); }
+    det.append(sum, ul);
+    body.append(det);
+  }
+  if (!openDlg) showDlg('#statsDlg', '#statsDlg [data-close]');
+}
+$('#statsBtn').onclick = openStats;
+$('#statsBody').addEventListener('mousemove', (e) => {
+  const t = e.target.closest('[data-tip]');
+  const tip = $('#tip');
+  if (!t || !t.dataset.tip) { tip.hidden = true; return; }
+  tip.textContent = t.dataset.tip;
+  tip.hidden = false;
+  const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + 'px';
+  tip.style.top = e.clientY + 16 + 'px';
+});
+$('#statsBody').addEventListener('mouseleave', () => ($('#tip').hidden = true));
+
+
+/* ---------- 비밀번호 바꾸기 ---------- */
+function openPwDlg(mustChange = false) {
+  $('#menu').hidden = true;
+  $('#pwHint').hidden = !mustChange;
+  $('#pwUser').value = me.user;
+  $('#fOldPw').value = $('#fNewPw').value = $('#fNewPw2').value = '';
+  $('#pwErr').textContent = '';
+  showDlg('#pwDlg', '#fOldPw');
+}
+$('#pwBtn').onclick = () => openPwDlg();
+$('#pwForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if ($('#fNewPw').value !== $('#fNewPw2').value) return ($('#pwErr').textContent = '새 비밀번호 두 개가 달라요.');
+  const r = await api('password', { old: $('#fOldPw').value, new: $('#fNewPw').value }).catch(() => ({ error: '연결에 실패했어요.' }));
+  if (!r.ok) return ($('#pwErr').textContent = r.error || '실패했어요.');
+  hideDlg();
+  toast('비밀번호를 바꿨어요. 다른 기기에서는 다시 로그인해야 해요.');
+});
+
+/* ---------- 관리자 ---------- */
+async function openAdmin() {
+  $('#menu').hidden = true;
+  $('#tempBox').hidden = true;
+  const r = await api('admin');
+  if (!r.ok) return toast(r.error || '불러오지 못했어요.');
+  $('#fInvite').value = r.invite;
+  const ul = $('#userList');
+  ul.textContent = '';
+  for (const u of r.users) {
+    const li = document.createElement('li');
+    const nm = document.createElement('span');
+    nm.className = 'nm';
+    nm.append(u.user + (u.admin ? ' (관리자)' : ''), Object.assign(document.createElement('small'), { textContent: `링크 ${u.links}개 · ${u.created}` }));
+    li.append(nm);
+    if (u.user !== me.user) {
+      const reset = Object.assign(document.createElement('button'), { className: 'btn', type: 'button', textContent: '비밀번호 초기화' });
+      reset.onclick = async () => {
+        const x = await api('resetpw', { user: u.user });
+        if (!x.ok) return toast(x.error || '실패했어요.');
+        const box = $('#tempBox');
+        box.textContent = '';
+        box.append(`${u.user}의 임시 비밀번호: `, Object.assign(document.createElement('code'), { textContent: x.temp }), ' — 전달하면 로그인 후 새 비밀번호로 바꾸게 돼요.');
+        box.hidden = false;
+      };
+      const del = Object.assign(document.createElement('button'), { className: 'btn danger', type: 'button', textContent: '삭제' });
+      del.onclick = async () => {
+        if (del.dataset.armed !== '1') { del.dataset.armed = '1'; del.textContent = '정말 삭제?'; setTimeout(() => { del.dataset.armed = ''; del.textContent = '삭제'; }, 4000); return; }
+        const x = await api('deluser', { user: u.user });
+        if (!x.ok) return toast(x.error || '실패했어요.');
+        toast(`${u.user} 계정을 삭제했어요. (보드는 서버 백업 폴더에 남아 있어요)`);
+        openAdmin();
+      };
+      li.append(reset, del);
+    }
+    ul.append(li);
+  }
+  if (!openDlg) showDlg('#adminDlg', '#fInvite');
+}
+$('#adminBtn').onclick = openAdmin;
+$('#inviteSave').onclick = async () => {
+  const r = await api('invite', { invite: $('#fInvite').value.trim() });
+  toast(r.ok ? '가입 코드를 바꿨어요.' : r.error || '실패했어요.');
+};
+
+$('#logoutBtn').onclick = async () => {
+  if (dirty) await flush();
+  await api('logout', {});
+  $('#menu').hidden = true;
+  clearTimeout(snapTimer);
+  clearSnap();
+  me = { user: '', admin: false };
+  rev = 0;
+  data = normalize({});
+  updatedAt = '';
+  showLogin('로그아웃했어요');
+};
+
+// 새 페이지: 마지막으로 본 보드(lb-snap)를 서버 응답 전에 먼저 그린다 → 빈 화면·번쩍임 없음.
+// 이어서 boot()가 로그인 확인·최신 보드를 받아 바뀐 부분을 다시 그린다 (로그인이 풀렸으면 로그인 화면)
+(() => {
+  if (pendingAdd) return; // 북마클릿 작은 창은 보드를 그리지 않는다
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem('lb-snap') || 'null'); } catch (e) {}
+  if (!s || !s.user || !s.data) return;
+  me = { user: s.user, admin: !!s.admin };
+  rev = s.rev || 0;
+  data = normalize(s.data);
+  updatedAt = s.updated || '';
+  $('#login').hidden = true;
+  $('#app').hidden = false;
+  render();
+  setUpdated();
+})();
+boot();
+</script>
+</body>
+</html>

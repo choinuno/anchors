@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Anchors 확장 설정</title>
+<style>
+  :root { --bg: #fafaf9; --surface: #f3f3f1; --line: #e8e7e4; --text: #1a1a1a; --muted: #6b6b70; --ink: #1a1a1a; --on-ink: #fff; --ok: #1f8a5b; --bad: #d14343; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1012; --surface: #18191c; --line: #232428; --text: #ececed; --muted: #94959b; --ink: #ececed; --on-ink: #111214; --ok: #5cc995; --bad: #ff7070; color-scheme: dark; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.6 -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
+  main { max-width: 520px; margin: 56px auto; padding: 0 20px; }
+  h1 { font: 400 44px/1.1 "Instrument Serif", Georgia, "Times New Roman", serif; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 32px; }
+  label { display: block; margin: 0 0 18px; }
+  label span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  input[type=text], input[type=url] { width: 100%; box-sizing: border-box; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--text); font: inherit; }
+  input.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; }
+  .check input { margin-top: 4px; }
+  .check small { display: block; color: var(--muted); }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 24px; }
+  button { height: 38px; padding: 0 16px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 13.5px inherit; cursor: pointer; }
+  button.primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+  #msg { margin-left: 6px; font-size: 13px; }
+  #msg.ok { color: var(--ok); } #msg.bad { color: var(--bad); }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0 20px; }
+  .help { color: var(--muted); font-size: 13px; }
+  kbd { border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; font-size: 12px; background: var(--surface); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Anchors</h1>
+  <p class="lead">보고 있는 페이지를 보관함이나 카테고리에 저장하고, 사이트별로 실제로 본 시간을 기록해요.</p>
+
+  <label><span>서버 주소</span><input id="server" type="url" spellcheck="false"></label>
+  <label><span>연결 코드 — Anchors 화면 ⋯ 메뉴 → 크롬 확장 · 북마클릿 → 발급</span><input id="token" class="mono" type="text" spellcheck="false" autocomplete="off"></label>
+  <label class="check"><input id="track" type="checkbox">
+    <span style="color:var(--text);font-size:14px;margin:0">사이트별 머문 시간 기록
+      <small>크롬 창이 맨 앞에 있고 그 탭을 보고 있을 때만 셉니다. 2분 동안 입력이 없으면 멈추고, 소리가 나는 탭(영상 등)은 계속 셉니다. 주소 전체가 아니라 사이트 이름(도메인)만 보냅니다.</small>
+    </span>
+  </label>
+
+  <label class="check"><input id="newtab" type="checkbox">
+    <span style="color:var(--text);font-size:14px;margin:0">새 탭·크롬 시작 때 Anchors 열기
+      <small>새 탭을 열면 Anchors가 열려요. 크롬을 켤 때 Anchors 탭이 없으면 하나 열어요. 끄면 크롬 기본 새 탭으로 돌아가요. (바로 적용)</small>
+    </span>
+  </label>
+
+  <div class="row">
+    <button class="primary" id="pkConnect">패스키로 연결 (코드 없이)</button>
+    <button id="save">저장하고 연결 확인</button>
+    <span id="msg"></span>
+  </div>
+
+  <hr>
+  <p class="help">
+    저장하기: 툴바의 ⚓ 버튼 또는 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> → 저장할 곳 고르기 (<kbd>Enter</kbd>만 누르면 임시 보관함).<br>
+    페이지·링크에서 오른쪽 클릭하면 바로 임시 보관함에 저장해요.<br>
+    Anchors 탭으로 바로 가기: <kbd>Alt</kbd>+<kbd>A</kbd> (열린 탭이 없으면 새로 열어요).<br>
+    단축키 바꾸기: 주소창에 <code>chrome://extensions/shortcuts</code><br>
+    툴바에 고정: 퍼즐 조각 아이콘 → Anchors 옆 핀.<br>
+    <a href="https://wherethelightis.link/anchors/privacy.html" target="_blank" style="color:inherit">개인정보처리방침</a>
+  </p>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

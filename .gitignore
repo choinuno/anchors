@@ -1,0 +1,30 @@
+# macOS·Obsidian
+.DS_Store
+.obsidian/
+.trash/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 빌드 산출물
+build/
+dist/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.xcarchive
+bin/
+obj/
+node_modules/
+
+# 로그·비밀 값
+*.log
+.env
+*.local.*
+secrets*
+
+# 로그인 서명 키·가입 코드
+web/config.php

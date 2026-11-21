@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchors 개인정보처리방침</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap">
+<style>
+  :root { --bg: #fafaf9; --text: #1a1a1a; --muted: #6b6b70; --line: #e8e7e4; --accent: #3355d1; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1012; --text: #ececed; --muted: #94959b; --line: #232428; --accent: #8aa0ff; color-scheme: dark; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.8 "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 64px 20px 96px; }
+  h1 { font: 400 48px/1.1 "Instrument Serif", Georgia, serif; margin: 0 0 6px; }
+  .date { color: var(--muted); font-size: 13px; margin: 0 0 40px; }
+  h2 { font-size: 12px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin: 40px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; width: 34%; }
+  a { color: var(--accent); }
+  ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Anchors 개인정보처리방침</h1>
+  <p class="date">시행일 2026년 10월 7일</p>
+
+  <p>Anchors는 개인이 운영하는 링크 보드 서비스입니다. 웹 페이지(<a href="https://wherethelightis.link/anchors/">wherethelightis.link/anchors</a>)와 크롬 확장 프로그램 "Anchors"로 이루어져 있으며, 운영자가 초대 코드를 준 사용자만 가입할 수 있습니다. 이 문서는 Anchors가 어떤 정보를 어디에 저장하고 어떻게 쓰는지 설명합니다.</p>
+
+  <h2>크롬 확장 프로그램이 보내는 정보</h2>
+  <table>
+    <tr><th>저장한 페이지</th><td>사용자가 저장 버튼·단축키·오른쪽 클릭 메뉴를 눌렀을 때 그 페이지(또는 링크)의 주소와 제목. 누르지 않은 페이지는 보내지 않습니다.</td></tr>
+    <tr><th>사이트별 머문 시간</th><td>설정에서 "머문 시간 기록"을 켠 경우에만, 크롬 창이 맨 앞에 있고 그 탭을 보고 있던 사이트의 <b>도메인 이름</b>(예: github.com)과 머문 <b>초</b>. 페이지 주소 전체, 제목, 내용, 입력한 내용은 보내지 않습니다. 기본값은 켜짐이며 언제든 끌 수 있습니다.</td></tr>
+    <tr><th>연결 코드</th><td>Anchors 계정과 확장을 잇는 코드. 사용자 브라우저(chrome.storage)에만 저장되고, 요청할 때 Anchors 서버로만 보냅니다.</td></tr>
+  </table>
+  <p>확장은 위 정보를 <b>wherethelightis.link</b>의 Anchors 서버로만 보내며, 다른 곳으로 보내지 않습니다. 광고·분석 도구를 쓰지 않습니다.</p>
+
+  <h2>Anchors 웹이 저장하는 정보</h2>
+  <ul>
+    <li>계정: 아이디, 비밀번호의 bcrypt 해시(원래 비밀번호는 저장하지 않음), 가입 시각, 연결 코드의 SHA-256 해시</li>
+    <li>보드: 사용자가 넣은 링크 이름·주소·카테고리, 임시 보관함</li>
+    <li>사용 기록: 보드에서 링크를 연 횟수·시각, 확장이 보낸 사이트별 머문 시간 — 사용자 본인의 통계 화면에만 쓰입니다</li>
+    <li>사이트 아이콘: 보드에 있는 사이트의 아이콘 이미지 (서버가 그 사이트에서 직접 받아 저장)</li>
+    <li>로그인 유지 쿠키 1개, 로그인 실패 기록(접속 IP와 시각, 15분 보관 — 무차별 대입 방지용)</li>
+  </ul>
+
+  <h2>보관과 제공</h2>
+  <ul>
+    <li>모든 정보는 운영자가 소유한 NAS 한 대에 사용자별로 저장됩니다. 보드는 저장할 때 하루 한 번 백업되어 14일 보관됩니다.</li>
+    <li>정보를 판매하거나 제3자에게 제공하지 않습니다. 다른 사용자는 내 보드와 기록을 볼 수 없습니다. 관리 화면에는 사용자 목록과 사용자별 링크 개수만 나오며, 운영자는 NAS 관리자로서 저장 파일에 접근할 수 있습니다.</li>
+    <li>Anchors의 기능(링크 보드, 임시 보관함, 사용 통계) 외의 목적으로 쓰지 않습니다.</li>
+  </ul>
+
+  <h2>삭제와 선택</h2>
+  <ul>
+    <li>머문 시간 기록은 확장 설정에서 끌 수 있습니다. 확장을 삭제하면 브라우저에 저장된 연결 코드와 아직 보내지 않은 기록도 함께 지워집니다.</li>
+    <li>링크와 보관함은 언제든 직접 지울 수 있고, 메뉴에서 전체를 내보낼 수 있습니다.</li>
+    <li>계정과 서버의 모든 기록을 지우려면 운영자에게 요청하세요. 계정 삭제 시 보드와 통계는 백업 폴더로 옮겨졌다가 운영자가 정리합니다.</li>
+  </ul>
+
+  <h2>문의</h2>
+  <p>크롬 웹 스토어의 Anchors 등록 정보에 있는 개발자 이메일로 문의하세요. 이 방침이 바뀌면 이 페이지를 고치고 시행일을 갱신합니다.</p>
+</main>
+</body>
+</html>

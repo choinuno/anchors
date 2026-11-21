@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Anchors",
+  "version": "1.1.0",
+  "description": "보고 있는 페이지를 Anchors 링크 보드의 임시 보관함에 저장하고, 사이트별로 실제로 본 시간을 기록합니다.",
+  "homepage_url": "https://wherethelightis.link/anchors/",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "Anchors에 저장 (Alt+Shift+S)",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" },
+    "default_popup": "popup.html"
+  },
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "permissions": ["storage", "tabs", "idle", "alarms", "contextMenus", "scripting", "activeTab"],
+  "host_permissions": ["https://wherethelightis.link/*", "https://choinuno.synology.me/*"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "보고 있는 페이지를 저장 (저장할 곳 고르기)"
+    },
+    "open-anchors": {
+      "suggested_key": { "default": "Alt+A" },
+      "description": "Anchors 탭으로 바로 가기 (없으면 새로 열기)"
+    }
+  }
+}
